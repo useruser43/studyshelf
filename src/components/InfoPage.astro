@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props { title: string; intro: string }
+const { title, intro } = Astro.props;
+---
+<Layout title={title}>
+  <article class="info-page">
+    <p class="eyebrow">STUDYSHELF</p>
+    <h1>{title}</h1>
+    <p class="page-lede">{intro}</p>
+    <slot />
+  </article>
+</Layout>

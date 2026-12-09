@@ -1,0 +1,36 @@
+---
+import type { Game } from '../data/games';
+import { url } from '../lib/url';
+
+interface Props { game: Game }
+const { game } = Astro.props;
+
+// "New" badge for games added in the last 14 days (evaluated at build time).
+const isNew = Date.now() - new Date(game.added).getTime() < 14 * 24 * 60 * 60 * 1000;
+---
+<a
+  class="source-card"
+  href={url(`/sources/${game.slug}/`)}
+  style={`--tile-color:${game.color ?? '#17263a'}`}
+  aria-label={`Open ${game.name}. ${game.description}`}
+  data-name={game.name.toLowerCase()}
+  data-category={game.category}
+  data-description={game.description.toLowerCase()}
+>
+  {isNew && <span class="source-card__badge source-card__badge--new" aria-hidden="true">✦ New</span>}
+  {game.image && (
+    <img
+      class="source-card__image"
+      src={url(game.image)}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onerror="this.nextElementSibling.hidden=false;this.remove()"
+    />
+  )}
+  <span class="source-card__fallback" aria-hidden="true" hidden={!!game.image}>{game.emoji ?? '🎮'}</span>
+  <span class="source-card__overlay">
+    <span class="source-card__title">{game.name}</span>
+    <span class="source-card__description">{game.description}</span>
+  </span>
+</a>

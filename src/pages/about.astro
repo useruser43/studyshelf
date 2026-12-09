@@ -1,0 +1,14 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { url } from '../lib/url';
+---
+<InfoPage
+  title="About StudyShelf"
+  intro="StudyShelf organizes a browsable collection of browser games, puzzles, and useful web tools."
+>
+  <p>
+    Game pages either host open-source projects directly or link to independently operated providers.
+    StudyShelf does not claim ownership of third-party content, and provider availability may change.
+  </p>
+  <a class="primary-button" href={url('/#library')}>Browse the library</a>
+</InfoPage>

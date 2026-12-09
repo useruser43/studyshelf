@@ -1,0 +1,8 @@
+---
+import InfoPage from '../components/InfoPage.astro';
+import { site } from '../data/site';
+---
+<InfoPage title="Contact" intro="Need help with StudyShelf?">
+  <p>For support, or to report a problem with a game, email {site.supportEmail}.</p>
+  <a class="primary-button" href={`mailto:${site.supportEmail}`}>Email support ↗</a>
+</InfoPage>

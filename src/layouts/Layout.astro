@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { site, ads } from '../data/site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+  active?: 'sources' | 'rooms' | '';
+}
+const { title, description = site.description, active = '' } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d16" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url('/bookshelf.svg')} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      try { if (localStorage.getItem('studyshelf-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href={url('/')}>
+          <img src={url('/bookshelf.svg')} alt="" />
+          <span>{site.name}</span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a class={active === 'sources' ? 'active' : ''} href={url('/')}>Games</a>
+          <a class={active === 'rooms' ? 'active' : ''} href={url('/rooms/')}>Rooms</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle light mode" data-theme-toggle>◐</button>
+        </nav>
+      </header>
+
+      <main class="main-content">
+        <slot />
+      </main>
+
+      <footer class="footer">
+        <a class="brand" href={url('/')}>
+          <img src={url('/bookshelf.svg')} alt="" />
+          <span>{site.name}</span>
+        </a>
+        <div class="footer-links">
+          <a href={url('/about/')}>About</a>
+          <a href={url('/privacy/')}>Privacy</a>
+          <a href={url('/terms/')}>Terms</a>
+          <a href={url('/contact/')}>Contact</a>
+        </div>
+        <span>© {new Date().getFullYear()} {site.name}</span>
+      </footer>
+    </div>
+
+    <script is:inline>
+      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const light = root.dataset.theme !== 'light';
+        if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+        try { localStorage.setItem('studyshelf-theme', light ? 'light' : 'dark'); } catch {}
+      });
+    </script>
+
+    <!-- Adsterra social bar: only on the real domain -->
+    <script is:inline define:vars={{ hosts: ads.enabledHosts, src: ads.socialBar }}>
+      if (hosts.includes(location.hostname)) {
+        const s = document.createElement('script');
+        s.setAttribute('data-cfasync', 'false');
+        s.src = src;
+        document.body.appendChild(s);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+// Adsterra native banner. Use at most once per page (Adsterra container ids are unique).
+import { ads } from '../data/site';
+---
+<section class="ad-slot native-ad" aria-label="Sponsored content" data-native-ad hidden>
+  <p class="ad-label">SPONSORED</p>
+  <div class="native-ad__host"><div id={ads.native.container}></div></div>
+</section>
+
+<script is:inline define:vars={{ ads }}>
+  (function () {
+    if (!ads.enabledHosts.includes(location.hostname)) return;
+    const slot = document.querySelector('[data-native-ad]');
+    if (!slot) return;
+    slot.hidden = false;
+    const s = document.createElement('script');
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    s.src = ads.native.src;
+    slot.querySelector('.native-ad__host').prepend(s);
+  })();
+</script>

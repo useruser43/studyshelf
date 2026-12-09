@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/url';
+---
+<Layout title="Not found">
+  <div class="empty-state">
+    <h2>This shelf is empty</h2>
+    <p>The page you were looking for doesn't exist.</p>
+    <p style="margin-top:16px"><a class="primary-button" href={url('/')}>Back to StudyShelf</a></p>
+  </div>
+</Layout>

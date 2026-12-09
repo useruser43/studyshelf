@@ -1,0 +1,34 @@
+---
+// Adsterra banner: 728x90 on desktop, 320x50 on screens under 960px.
+// Only loads on the hostnames listed in src/data/site.ts.
+import { ads } from '../data/site';
+---
+<section class="ad-slot ad-banner" aria-label="Advertisement" data-ad-banner hidden>
+  <p class="ad-label">ADVERTISEMENT</p>
+  <div class="ad-slot__unit"></div>
+</section>
+
+<script is:inline define:vars={{ ads }}>
+  (function () {
+    if (!ads.enabledHosts.includes(location.hostname)) return;
+    // Banners share one global (window.atOptions), so load them one at a time.
+    window.__ssAdQueue = window.__ssAdQueue || Promise.resolve();
+    document.querySelectorAll('[data-ad-banner]:not([data-ad-loaded])').forEach((slot) => {
+      slot.dataset.adLoaded = '1';
+      slot.hidden = false;
+      const unit = window.matchMedia('(max-width: 959px)').matches ? ads.banner320 : ads.banner728;
+      const host = slot.querySelector('.ad-slot__unit');
+      host.style.width = unit.width + 'px';
+      host.style.height = unit.height + 'px';
+      window.__ssAdQueue = window.__ssAdQueue.then(() => new Promise((done) => {
+        window.atOptions = { key: unit.key, format: 'iframe', height: unit.height, width: unit.width, params: {} };
+        const s = document.createElement('script');
+        s.src = unit.src;
+        s.async = false;
+        s.onload = s.onerror = () => done();
+        setTimeout(done, 12000);
+        host.appendChild(s);
+      }));
+    });
+  })();
+</script>
