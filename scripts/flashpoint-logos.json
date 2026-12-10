@@ -97,13 +97,6 @@
   "score": 134.4,
   "term": "bloons tower defense 4"
  },
- "bloons-tower-defence-5": {
-  "id": "07921a2f-26fd-4364-9671-ee0c8d256ec1",
-  "title": "Bloons TD 5",
-  "developer": "Ninja Kiwi",
-  "score": 134.4,
-  "term": "bloons tower defense 5"
- },
  "bloxorz": {
   "id": "bda1e0d7-145f-4c64-b354-bafbc68ccb75",
   "title": "Bloxorz",
@@ -117,13 +110,6 @@
   "developer": "Flazm; Alexey Davydov; George Studenikin; Darya Kulichkova; Alexander Ahura / Ahuraster",
   "score": 104.3,
   "term": "Bob the Robber"
- },
- "boxhead-rooms": {
-  "id": "060bcda8-e7fe-4f4c-86ab-dd7817f05e20",
-  "title": "Boxhead: 2Play Rooms",
-  "developer": "Sean Cooper",
-  "score": 104.0,
-  "term": "boxhead 2play"
  },
  "boxhead-the-zombie-wars": {
   "id": "13c2f6df-12b3-4ec4-ad0c-7c11e6e02c57",
@@ -152,13 +138,6 @@
   "developer": "",
   "score": 104.2,
   "term": "Build the Bridge"
- },
- "canabalt": {
-  "id": "ca5c0488-f894-4f2f-b92c-95ec4f836eaa",
-  "title": "Canabalt",
-  "developer": "Adam Saltsman / Adam Atomic",
-  "score": 104.6,
-  "term": "Canabalt"
  },
  "checkers": {
   "id": "9e36c89a-e981-45d4-ae53-fc4b7c06887d",
@@ -229,13 +208,6 @@
   "developer": "HandDrawnGames.com",
   "score": 104.0,
   "term": "Desktop Tower Defense"
- },
- "dino-run": {
-  "id": "982d3b8e-1a40-4f55-8f08-2ee169ea19f4",
-  "title": "Dino Run",
-  "developer": "PixelJam Games",
-  "score": 104.6,
-  "term": "Dino Run"
  },
  "dont-shoot-the-puppy": {
   "id": "2d284361-f324-4504-b2da-6df7fc7f2bbe",
@@ -481,13 +453,6 @@
   "developer": "Anton Pendur",
   "score": 4.6,
   "term": "mad arrow"
- },
- "monster-slayers": {
-  "id": "d2e6b7b7-455d-4887-4004-5f726ae3bf6d",
-  "title": "Monster Slayers",
-  "developer": "Sim YC / Nerdook",
-  "score": 104.2,
-  "term": "Monster Slayers"
  },
  "motherload": {
   "id": "2d21f724-00d5-49cd-bb48-0cf0a0abfea5",
@@ -867,13 +832,6 @@
   "score": 104.3,
   "term": "Super Mario 63"
  },
- "super-mario-bros-crossover-3": {
-  "id": "b0ce771e-7c02-4317-8528-ba48139e2688",
-  "title": "Super Mario Bros. Crossover",
-  "developer": "Exploding Rabbit",
-  "score": 133.7,
-  "term": "super mario bros crossover"
- },
  "super-mario-flash-2": {
   "id": "5e36cb7f-c540-4293-916a-4983d704b991",
   "title": "Super Mario Flash 2",
@@ -950,13 +908,6 @@
   "developer": "ConArtists",
   "score": 104.3,
   "term": "The Last Stand"
- },
- "the-last-stand-2": {
-  "id": "b37ed848-c774-4cd0-8ed4-a374b31da4a0",
-  "title": "The Last Stand 2",
-  "developer": "ConArtists",
-  "score": 104.2,
-  "term": "The Last Stand 2"
  },
  "worlds-hardest": {
   "id": "bdcaed29-7db2-4bfc-a384-9de911984d81",
@@ -1062,20 +1013,6 @@
   "developer": "Eugene Karataev; Artem Popov",
   "score": 104.2,
   "term": "Wake Up the Box 4"
- },
- "warfare-1917": {
-  "id": "4bdd07db-e2ef-4fa1-a35b-d9243a5d79f8",
-  "title": "Warfare 1917",
-  "developer": "ConArtists",
-  "score": 104.4,
-  "term": "Warfare 1917"
- },
- "wonderputt": {
-  "id": "24bee98b-29cd-4920-ae6b-806d4042da3c",
-  "title": "Wonderputt",
-  "developer": "Damp Gnat",
-  "score": 104.5,
-  "term": "Wonderputt"
  },
  "zombotron": {
   "id": "4631c974-a5b8-497f-a41a-72bbf83e6c00",
