@@ -1,12 +1,16 @@
 ---
-import type { Game } from '../data/games';
+import { games, type Game } from '../data/games';
 import { url } from '../lib/url';
 
 interface Props { game: Game }
 const { game } = Astro.props;
 
-// "New" badge for games added in the last 14 days (evaluated at build time).
-const isNew = Date.now() - new Date(game.added).getTime() < 14 * 24 * 60 * 60 * 1000;
+// "New" badge: added in the last 14 days (checked at build time), but never
+// for the very first batch of games, so the launch library isn't all "New".
+const firstBatch = games.reduce((min, g) => (g.added < min ? g.added : min), game.added);
+const isNew =
+  game.added > firstBatch &&
+  Date.now() - new Date(game.added).getTime() < 14 * 24 * 60 * 60 * 1000;
 ---
 <a
   class="source-card"

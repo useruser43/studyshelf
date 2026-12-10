@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  Shared Flash player. Every Flash game page embeds this in its iframe as
+  flash/index.html?swf=<file>.swf  (the file lives in flash/games/).
+  Ruffle (flash/ruffle/) emulates Flash in the browser; nothing loads from other sites.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flash player</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+      #player, ruffle-player, ruffle-embed { display: block; width: 100%; height: 100%; }
+      .error { display: grid; place-items: center; height: 100%; color: #9aadc4; font: 14px "DM Sans", system-ui, sans-serif; }
+    </style>
+    <script>
+      window.RufflePlayer = window.RufflePlayer || {};
+      window.RufflePlayer.config = {
+        autoplay: 'on',
+        unmuteOverlay: 'hidden',
+        letterbox: 'on',
+        splashScreen: true,
+        contextMenu: 'rightClickOnly',
+        showSwfDownload: false,
+        warnOnUnsupportedContent: false,
+        allowScriptAccess: false,
+        openUrlMode: 'deny',
+        allowNetworking: 'internal',
+      };
+    </script>
+    <script src="ruffle/ruffle.js"></script>
+  </head>
+  <body>
+    <div id="player"></div>
+    <script>
+      (function () {
+        var swf = new URLSearchParams(location.search).get('swf') || '';
+        var host = document.getElementById('player');
+        // Only plain file names from flash/games/ are allowed.
+        if (!/^[a-z0-9][a-z0-9._-]*\.swf$/i.test(swf)) {
+          host.className = 'error';
+          host.textContent = 'Game not found.';
+          return;
+        }
+        var ruffle = window.RufflePlayer.newest();
+        var player = ruffle.createPlayer();
+        host.appendChild(player);
+        player.load({ url: 'games/' + swf });
+      })();
+    </script>
+  </body>
+</html>

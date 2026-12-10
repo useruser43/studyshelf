@@ -33,11 +33,16 @@ export const categories = [
   'Driving',
   'Simulation',
   'Adventure',
+  'Platformer',
   'Casual',
 ] as const;
 export type Category = (typeof categories)[number];
 
+import { flashGames } from './flash-games';
+
 export const games: Game[] = [
+  ...flashGames,  // Flash games: edit them in src/data/flash-games.ts
+
   // Example (copy, uncomment, and fill in):
   // {
   //   slug: 'block-drop',
