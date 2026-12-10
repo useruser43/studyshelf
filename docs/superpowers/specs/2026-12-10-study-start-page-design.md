@@ -1,7 +1,7 @@
 # Study start page + hidden Break Room
 
 ## Intent
-StudyShelf's home page becomes a study start page: a search bar and a shelf of
+StudyLedge's home page becomes a study start page: a search bar and a shelf of
 useful study sites. The Break Room still exists, but the site never shows that it
 does: typing the code word `break` into the home search bar is the only way in.
 It is hidden from **teachers** glancing at the site or screen, not from people who
@@ -31,7 +31,7 @@ read code (the GitHub repo stays public).
 Server-side lock ruled out: the site is static and the threat is teachers, not code readers.
 
 ### How option 1 works
-- `room = first 16 hex chars of SHA-256("studyshelf:" + word)`; the Break Room lives at `/<room>/`.
+- `room = first 16 hex chars of SHA-256("studyledge:" + word)`; the Break Room lives at `/<room>/`.
 - The page stores only `check = SHA-256(room)`. On submit: normalise the query
   (trim, lowercase), compute `room`, then `SHA-256(room)`; if it equals `check`,
   go to `/<room>/`, otherwise run the normal search. Web Crypto (`crypto.subtle`).
@@ -43,7 +43,7 @@ Server-side lock ruled out: the site is static and the threat is teachers, not c
 - Header "Break Room" link, home button, About page link and wording, `site.ts`
   tagline/description, sitemap entries, robots.txt `/flash/` line (it hints at Flash content).
 - Break Room pages: `<meta name="robots" content="noindex">`; browser tab title just
-  "StudyShelf" on the Break Room and every title page. "Break Room" appears only in
+  "StudyLedge" on the Break Room and every title page. "Break Room" appears only in
   the visible heading on the page. `active="break"` nav state goes.
 - In-room links (`← Break Room`, cards) point to `/<room>/…`.
 
@@ -55,7 +55,7 @@ Learning: Khan Academy, Quizlet, Crash Course ·
 Science: Ptable, PhET. All open in a new tab with `rel="noopener noreferrer"`.
 
 ## Constraints
-- Keep the current StudyShelf look (Style Guide) and existing ad placements.
+- Keep the current StudyLedge look (Style Guide) and existing ad placements.
 - No "game"/"play" wording anywhere.
 - No third-party requests from the home page beyond what exists (ads); the search
   bar just navigates to Google.

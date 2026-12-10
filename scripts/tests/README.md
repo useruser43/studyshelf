@@ -1,14 +1,14 @@
 # Browser tests
 
 Real-browser checks (Firefox, headless) of a production build, served the way
-GitHub Pages serves it (under /studyshelf/).
+GitHub Pages serves it (under /studyledge/).
 
 ```bash
 # one-time: the test driver (not a site dependency)
 npm i --no-save puppeteer-core
 
 # build + serve
-SITE_URL=https://useruser43.github.io BASE_PATH=/studyshelf npx astro build --outDir /tmp/ghp/studyshelf
+SITE_URL=https://useruser43.github.io BASE_PATH=/studyledge npx astro build --outDir /tmp/ghp/studyledge
 (cd /tmp/ghp && python3 -m http.server 8088 &)
 
 node scripts/tests/site.mjs /tmp/ghp      # every page: errors, failed requests, search/filters/theme, viewer input checks, no sideways scroll

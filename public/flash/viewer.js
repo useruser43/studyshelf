@@ -10,18 +10,18 @@
     if (link) {
       var a = document.createElement('a');
       a.href = link; a.target = '_top'; a.rel = 'noopener';
-      a.textContent = 'Open StudyShelf';
+      a.textContent = 'Open StudyLedge';
       host.appendChild(document.createElement('br'));
       host.appendChild(a);
     }
   }
 
-  // Only StudyShelf's own pages (or a direct visit via "New tab") may show the
+  // Only StudyLedge's own pages (or a direct visit via "New tab") may show the
   // viewer. Other websites embedding it would be using our bandwidth.
   if (window.top !== window.self) {
     var sameSite = false;
     try { sameSite = window.top.location.origin === location.origin; } catch (e) {}
-    if (!sameSite) return fail('This viewer only runs on StudyShelf.', new URL('../break/', location.href).href);
+    if (!sameSite) return fail('This viewer only runs on StudyLedge.', new URL('../', location.href).href);
   }
 
   var swf = new URLSearchParams(location.search).get('swf') || '';

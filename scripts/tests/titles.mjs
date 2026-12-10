@@ -1,14 +1,16 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
-const ROOT = process.argv[2], B = 'http://localhost:8088/studyshelf';
-const slugs = process.argv[3] ? process.argv[3].split(",") : fs.readdirSync(`${ROOT}/studyshelf/break`).filter((s) => s !== "index.html");
+// The secret room's address, read from src/data/room.ts.
+const ROOM = fs.readFileSync(new URL('../../src/data/room.ts', import.meta.url), 'utf8').match(/room = '([0-9a-f]+)'/)[1];
+const ROOT = process.argv[2], B = 'http://localhost:8088/studyledge';
+const slugs = process.argv[3] ? process.argv[3].split(",") : fs.readdirSync(`${ROOT}/studyledge/${ROOM}`).filter((s) => s !== "index.html");
 const b = await puppeteer.launch({ browser: 'firefox', executablePath: '/usr/bin/firefox', headless: true });
 const res = {}, blockedExternal = new Map(), bad = [];
 async function run(slug) {
   const p = await b.newPage(); const msgs = [];
   p.on('console', (m) => msgs.push(m.text()));
   p.on('pageerror', (e) => msgs.push('EXC ' + e.message));
-  await p.goto(`${B}/break/${slug}/`, { waitUntil: 'load', timeout: 60000 });
+  await p.goto(`${B}/${ROOM}/${slug}/`, { waitUntil: 'load', timeout: 60000 });
   let st = 'none';
   for (let i = 0; i < 24 && !st.includes('loaded'); i++) {
     await new Promise((r) => setTimeout(r, 500));

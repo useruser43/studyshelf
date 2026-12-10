@@ -4,6 +4,7 @@
 // and the name instead.
 import { games, type Game } from '../data/games';
 import { url } from '../lib/url';
+import { room } from '../data/room';
 
 interface Props { game: Game }
 const { game } = Astro.props;
@@ -17,7 +18,7 @@ const isNew =
 ---
 <a
   class:list={['tile', { 'tile--noimg': !game.image }]}
-  href={url(`/break/${game.slug}/`)}
+  href={url(`/${room}/${game.slug}/`)}
   style={`--tile-color:${game.color ?? '#17263a'}`}
   aria-label={`Open ${game.name}. ${game.description}`}
   data-name={game.name.toLowerCase()}

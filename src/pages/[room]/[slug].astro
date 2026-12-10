@@ -6,18 +6,19 @@ import AdBanner from '../../components/AdBanner.astro';
 import NativeAd from '../../components/NativeAd.astro';
 import { games, type Game } from '../../data/games';
 import { url } from '../../lib/url';
+import { room } from '../../data/room';
 
 export function getStaticPaths() {
-  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+  return games.map((game) => ({ params: { room, slug: game.slug }, props: { game } }));
 }
 
 const { game } = Astro.props as { game: Game };
 const embedUrl = url(game.embed);
 const isExternal = /^https?:\/\//.test(game.embed);
 ---
-<Layout title={game.name} description={game.description} active="break" image={game.image}>
+<Layout noindex>
   <div class="viewer-bar">
-    <a class="back-link" href={url('/break/')}>← Break Room</a>
+    <a class="back-link" href={url(`/${room}/`)}>← Break Room</a>
     <h1>{game.name}</h1>
     <div class="viewer-bar__actions">
       <button class="secondary-button" type="button" data-reload>Reload</button>
@@ -45,7 +46,7 @@ const isExternal = /^https?:\/\//.test(game.embed);
       <p class="eyebrow">{game.category.toUpperCase()}</p>
       <p class="viewer-info__desc">{game.description}</p>
       {game.controls && <p class="viewer-info__controls"><strong>Controls:</strong> {game.controls}</p>}
-      {isExternal && <p class="fine-print">Provided by an external site. StudyShelf does not own third-party content.</p>}
+      {isExternal && <p class="fine-print">Provided by an external site. StudyLedge does not own third-party content.</p>}
     </div>
   </section>
 

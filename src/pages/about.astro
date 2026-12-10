@@ -3,12 +3,12 @@ import InfoPage from '../components/InfoPage.astro';
 import { url } from '../lib/url';
 ---
 <InfoPage
-  title="About StudyShelf"
-  intro="StudyShelf is a study companion, with a Break Room for when you need a few minutes to cool off."
+  title="About StudyLedge"
+  intro="StudyLedge is a study start page: one search bar and a ledge of the best free study sites."
 >
   <p>
-    The Break Room holds a shelf of classic Flash titles, run right in your browser by the open-source Ruffle emulator.
-    StudyShelf does not claim ownership of third-party content.
+    Search the web from the home page, or type to find a study site in the list. Every link opens in a new tab.
+    StudyLedge is not affiliated with the sites it links to.
   </p>
-  <a class="primary-button" href={url('/break/')}>Visit the Break Room</a>
+  <a class="primary-button" href={url('/')}>Back to studying</a>
 </InfoPage>

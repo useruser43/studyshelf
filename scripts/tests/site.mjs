@@ -1,10 +1,12 @@
-// Browser test of the built site (served under /studyshelf/ like GitHub Pages).
+// Browser test of the built site (served under /studyledge/ like GitHub Pages).
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
+// The secret room's address, read from src/data/room.ts.
+const ROOM = fs.readFileSync(new URL('../../src/data/room.ts', import.meta.url), 'utf8').match(/room = '([0-9a-f]+)'/)[1];
 
-const ROOT = process.argv[2];             // folder containing studyshelf/
+const ROOT = process.argv[2];             // folder containing studyledge/
 const ORIGIN = 'http://localhost:8088';
-const B = ORIGIN + '/studyshelf';
+const B = ORIGIN + '/studyledge';
 const problems = [];
 const note = (where, what) => { problems.push(`${where}: ${what}`); };
 
@@ -24,13 +26,13 @@ async function openPage(width = 1366, height = 900) {
 }
 
 // 1. Every page loads with no errors (title pages include the viewer frame + Ruffle).
-const slugs = fs.readdirSync(`${ROOT}/studyshelf/break`).filter((s) => s !== "index.html");
-const paths = ['/', '/break/', '/about/', '/privacy/', '/terms/', '/contact/', ...slugs.map((s) => `/break/${s}/`)];
+const slugs = fs.readdirSync(`${ROOT}/studyledge/${ROOM}`).filter((s) => s !== "index.html");
+const paths = ['/', `/${ROOM}/`, '/about/', '/privacy/', '/terms/', '/contact/', ...slugs.map((s) => `/${ROOM}/${s}/`)];
 const page = await openPage();
 let n = 0;
 for (const p of paths) {
   await page.goto(B + p, { waitUntil: 'load', timeout: 60000 }).catch((e) => note(p, 'load failed ' + e.message));
-  if (p.startsWith('/break/') && p !== '/break/') {
+  if (p.startsWith(`/${ROOM}/`) && p !== `/${ROOM}/`) {
     const ok = await page.$eval('iframe[data-frame]', (f) => !!f.contentDocument?.querySelector('ruffle-player, .error')).catch(() => false);
     if (!ok) note(p, 'viewer frame did not start Ruffle');
   }
@@ -39,7 +41,7 @@ for (const p of paths) {
 console.log(`pages loaded: ${n}`);
 
 // 2. Break Room interactions.
-await page.goto(B + '/break/', { waitUntil: 'load' });
+await page.goto(B + `/${ROOM}/`, { waitUntil: 'load' });
 const visible = () => page.$$eval('[data-grid] .tile', (t) => t.filter((x) => !x.hidden).length);
 const total = await visible();
 await page.type('[data-search]', 'bloons');
@@ -65,7 +67,7 @@ const allImgsLoaded = await page.evaluate(async () => {
 await Promise.all([page.waitForNavigation(), page.click('[data-random]')]);
 const randomUrl = page.url();
 console.log({ total, bloons, none, emptyShown, xssSafe, puzzle, puzzleOnly, slashFocus, brokenCardImages: allImgsLoaded.length, randomUrl: randomUrl.replace(B, '') });
-if (!(bloons > 0 && bloons < total && none === 0 && emptyShown && xssSafe && puzzleOnly && slashFocus && !allImgsLoaded.length && /\/break\/[a-z0-9-]+\/$/.test(randomUrl))) note('/break/', 'interaction check failed');
+if (!(bloons > 0 && bloons < total && none === 0 && emptyShown && xssSafe && puzzleOnly && slashFocus && !allImgsLoaded.length && new RegExp(`/${ROOM}/[a-z0-9-]+/$`).test(randomUrl))) note(`/${ROOM}/`, 'interaction check failed');
 
 // 3. Theme toggle persists.
 await page.click('[data-theme-toggle]');
@@ -87,7 +89,7 @@ problems.splice(0, problems.length, ...problems.filter((p) => !p.includes('nope.
 // 5. No sideways scrolling at common widths.
 for (const w of [320, 375, 390, 768, 1024, 1366, 1920]) {
   const pg = await openPage(w, 800);
-  for (const p of ['/', '/break/', '/break/bloxorz/', '/privacy/']) {
+  for (const p of ['/', `/${ROOM}/`, `/${ROOM}/bloxorz/`, '/privacy/']) {
     await pg.goto(B + p, { waitUntil: 'load' });
     const over = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (over > 0) note(`${p} @${w}px`, `page is ${over}px wider than the screen`);

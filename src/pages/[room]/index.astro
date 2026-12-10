@@ -4,6 +4,11 @@ import GameCard from '../../components/GameCard.astro';
 import AdBanner from '../../components/AdBanner.astro';
 import NativeAd from '../../components/NativeAd.astro';
 import { games, categories, favorites } from '../../data/games';
+import { room } from '../../data/room';
+
+export function getStaticPaths() {
+  return [{ params: { room } }];
+}
 
 // Order: favorites (in their listed order), then A–Z ignoring a leading "The",
 // then titles without a card image.
@@ -25,7 +30,7 @@ const usedCategories = categories.filter((c) => counts.has(c));
 // The banner sits inside the grid; tiles flow around it (grid-auto-flow: dense).
 const AD_AFTER = 8;
 ---
-<Layout title="Break Room" active="break">
+<Layout noindex>
   <header class="shelf-bar">
     <h1>Break Room<span class="accent-dot">.</span></h1>
     <label class="search-box">

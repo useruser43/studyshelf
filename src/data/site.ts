@@ -1,18 +1,18 @@
 // Site-wide settings. Edit here, not in the pages.
 
 export const site = {
-  name: 'StudyShelf',
-  tagline: 'Your shelf for studying, with a Break Room for when you need to cool off.',
+  name: 'StudyLedge',
+  tagline: 'Search the web or jump straight to the best study sites.',
   description:
-    'StudyShelf is a study companion with a Break Room for short, refreshing breaks.',
-  supportEmail: 'support@studyshelf.org',
+    'StudyLedge is a study start page: one search bar and a ledge of the best free study sites.',
+  supportEmail: 'support@studyledge.org',
 };
 
-// Adsterra units (copied from the original studyshelf.org).
+// Adsterra units (copied from the original studyledge.org).
 // Ads only load on these hostnames, so local dev and preview URLs never show ads
 // (prevents accidental invalid traffic on your Adsterra account).
 export const ads = {
-  enabledHosts: ['studyshelf.org', 'www.studyshelf.org'],
+  enabledHosts: ['studyledge.org', 'www.studyledge.org'],
   banner728: {
     key: 'fc1ad9486d646132115aab08842b39f1',
     width: 728,

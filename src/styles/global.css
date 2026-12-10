@@ -1,6 +1,6 @@
 /*
-  StudyShelf global styles.
-  Palette and fonts from the original studyshelf.org (dark navy + soft blue,
+  StudyLedge global styles.
+  Palette and fonts from the original studyledge.org (dark navy + soft blue,
   DM Sans / Space Grotesk). Layout tuned to be minimal and dense.
   Design notes: "Style Guide" in the Obsidian vault.
 */
@@ -192,7 +192,7 @@ button { cursor: pointer; }
 
 /* ---------- Light theme (original's trick: invert + hue-rotate) ---------- */
 :root[data-theme="light"],
-:root[data-theme="light"] :is(img, iframe, video, .ad-slot__unit, .native-ad__host, .tile__emoji, .viewer-info__art > span) {
+:root[data-theme="light"] :is(img, iframe, video, .ad-slot__unit, .native-ad__host, .tile__emoji, .study-link__emoji, .viewer-info__art > span) {
   filter: invert(1) hue-rotate(180deg);
 }
 :root[data-theme="light"] :is(iframe, .viewer-frame):fullscreen { filter: none; }
@@ -235,5 +235,21 @@ button { cursor: pointer; }
   .tile, .tile__overlay { transition: none; }
 }
 
-/* Shown instead of the page when another website frames StudyShelf. */
+/* Shown instead of the page when another website frames StudyLedge. */
 .framed-notice { display: grid; place-items: center; min-height: 100vh; color: var(--blue); font: 600 16px var(--font-body); text-decoration: underline; }
+
+/* ---------- Study start page ---------- */
+.home-search { margin: 0 0 22px; }
+.search-box--big { max-width: 720px; height: 50px; padding: 0 16px; border-radius: 14px; }
+.search-box--big input { font-size: 16px; }
+.search-box--big > span { font-size: 22px; }
+.link-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.link-group { padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.link-group h2 { margin: 0 0 10px; color: var(--muted); font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.link-list { display: grid; gap: 6px; }
+.study-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: var(--text); text-decoration: none; background: var(--panel2); border: 1px solid transparent; border-radius: 10px; transition: border-color .15s, background .15s; }
+.study-link:hover, .study-link:focus-visible { background: #162b42; border-color: #385577; outline: none; }
+.study-link__emoji { flex: none; width: 28px; font-size: 20px; text-align: center; }
+.study-link__text { display: grid; min-width: 0; }
+.study-link__text strong { font-size: 14px; font-weight: 600; }
+.study-link__text small { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }

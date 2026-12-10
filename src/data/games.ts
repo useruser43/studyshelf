@@ -1,5 +1,5 @@
-// The Break Room shelf. Every entry gets a card on /break/ and its own
-// page at /break/<slug>/.
+// The Break Room shelf. Every entry gets a card on /<room>/ and its own
+// page at /<room>/<slug>/ (see room.ts).
 //
 // Ways to add one:
 //   1. Flash (.swf): see src/data/flash-games.ts (one row each).

@@ -8,7 +8,7 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'home' | 'break' | '';
+  active?: 'home' | '';
   /** Picture for link previews (site path, e.g. /thumbs/x.jpg). */
   image?: string;
   /** Keep this page out of search results. */
@@ -44,8 +44,8 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
     <meta name="twitter:card" content="summary" />
     <title>{pageTitle}</title>
     <script is:inline>
-      try { if (localStorage.getItem('studyshelf-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
-      // Another website showing StudyShelf inside its own frame (clickjacking or
+      try { if (localStorage.getItem('studyledge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      // Another website showing StudyLedge inside its own frame (clickjacking or
       // ad fraud): show only a link to the real site instead of the page.
       (function () {
         if (window.top === window.self) return;
@@ -54,7 +54,7 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
         addEventListener('DOMContentLoaded', function () {
           var a = document.createElement('a');
           a.href = location.href; a.target = '_top'; a.rel = 'noopener'; a.className = 'framed-notice';
-          a.textContent = 'Open StudyShelf';
+          a.textContent = 'Open StudyLedge';
           document.body.replaceChildren(a);
         });
       })();
@@ -69,7 +69,6 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
         </a>
         <nav aria-label="Main navigation">
           <a class={active === 'home' ? 'active' : ''} href={url('/')}>Study</a>
-          <a class={active === 'break' ? 'active' : ''} href={url('/break/')}>Break Room</a>
           <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" data-theme-toggle>◐</button>
         </nav>
       </header>
@@ -103,7 +102,7 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
           const light = root.dataset.theme !== 'light';
           if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
           btn.setAttribute('aria-pressed', String(light));
-          try { localStorage.setItem('studyshelf-theme', light ? 'light' : 'dark'); } catch {}
+          try { localStorage.setItem('studyledge-theme', light ? 'light' : 'dark'); } catch {}
         });
       })();
     </script>
