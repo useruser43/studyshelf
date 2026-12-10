@@ -1,0 +1,65 @@
+---
+// One page per title: slim top row, the title as large as the screen allows,
+// then description, controls, and ads underneath.
+import Layout from '../../layouts/Layout.astro';
+import AdBanner from '../../components/AdBanner.astro';
+import NativeAd from '../../components/NativeAd.astro';
+import { games, type Game } from '../../data/games';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+const { game } = Astro.props as { game: Game };
+const embedUrl = url(game.embed);
+const isExternal = /^https?:\/\//.test(game.embed);
+---
+<Layout title={game.name} description={game.description} active="break">
+  <div class="viewer-bar">
+    <a class="back-link" href={url('/break/')}>← Break Room</a>
+    <h1>{game.name}</h1>
+    <div class="viewer-bar__actions">
+      <button class="secondary-button" type="button" data-reload>Reload</button>
+      <button class="secondary-button" type="button" data-fullscreen>Fullscreen</button>
+      <a class="secondary-button" href={embedUrl} target="_blank" rel="noopener">New tab ↗</a>
+    </div>
+  </div>
+
+  <div class="viewer-frame" data-frame-wrap>
+    <iframe
+      src={embedUrl}
+      title={game.name}
+      allow="fullscreen; autoplay; gamepad"
+      allowfullscreen
+      loading="eager"
+      data-frame
+    ></iframe>
+  </div>
+
+  <section class="viewer-info">
+    <div class="viewer-info__art" style={`--tile-color:${game.color ?? '#17263a'}`}>
+      {game.image ? <img src={url(game.image)} alt="" width="320" height="320" /> : <span aria-hidden="true">{game.emoji ?? '📚'}</span>}
+    </div>
+    <div class="viewer-info__copy">
+      <p class="eyebrow">{game.category.toUpperCase()}</p>
+      <p class="viewer-info__desc">{game.description}</p>
+      {game.controls && <p class="viewer-info__controls"><strong>Controls:</strong> {game.controls}</p>}
+      {isExternal && <p class="fine-print">Provided by an external site. StudyShelf does not own third-party content.</p>}
+    </div>
+  </section>
+
+  <AdBanner />
+  <NativeAd />
+</Layout>
+
+<script is:inline>
+  (function () {
+    const frame = document.querySelector('[data-frame]');
+    const wrap = document.querySelector('[data-frame-wrap]');
+    document.querySelector('[data-reload]')?.addEventListener('click', () => { frame.src = frame.src; });
+    document.querySelector('[data-fullscreen]')?.addEventListener('click', async () => {
+      try { await wrap.requestFullscreen(); } catch {}
+    });
+  })();
+</script>

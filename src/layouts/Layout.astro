@@ -6,7 +6,7 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'sources' | 'rooms' | '';
+  active?: 'home' | 'break' | '';
 }
 const { title, description = site.description, active = '' } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
@@ -32,8 +32,8 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
           <span>{site.name}</span>
         </a>
         <nav aria-label="Main navigation">
-          <a class={active === 'sources' ? 'active' : ''} href={url('/')}>Games</a>
-          <a class={active === 'rooms' ? 'active' : ''} href={url('/rooms/')}>Rooms</a>
+          <a class={active === 'home' ? 'active' : ''} href={url('/')}>Study</a>
+          <a class={active === 'break' ? 'active' : ''} href={url('/break/')}>Break Room</a>
           <button class="theme-toggle" type="button" aria-label="Toggle light mode" data-theme-toggle>◐</button>
         </nav>
       </header>

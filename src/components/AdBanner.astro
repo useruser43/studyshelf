@@ -1,11 +1,21 @@
 ---
 // Adsterra banner: 728x90 on desktop, 320x50 on screens under 960px.
-// Only loads on the hostnames listed in src/data/site.ts.
+// Only loads on the hostnames in src/data/site.ts. In `npm run dev` a dashed
+// placeholder shows where it will sit, so layouts can be checked locally.
 import { ads } from '../data/site';
+
+interface Props { class?: string }
+const { class: extra = '' } = Astro.props;
+const dev = import.meta.env.DEV;
 ---
-<section class="ad-slot ad-banner" aria-label="Advertisement" data-ad-banner hidden>
+<section
+  class:list={['ad-slot', 'ad-banner', extra, { 'ad-slot--preview': dev }]}
+  aria-label="Advertisement"
+  data-ad-banner
+  hidden={!dev}
+>
   <p class="ad-label">ADVERTISEMENT</p>
-  <div class="ad-slot__unit"></div>
+  <div class="ad-slot__unit">{dev && <span class="ad-preview">Ad space (728×90 / 320×50)</span>}</div>
 </section>
 
 <script is:inline define:vars={{ ads }}>

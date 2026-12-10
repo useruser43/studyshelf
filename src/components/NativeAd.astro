@@ -1,10 +1,23 @@
 ---
-// Adsterra native banner. Use at most once per page (Adsterra container ids are unique).
+// Adsterra native banner. Use at most once per page (its container id is unique).
+// Dev-only placeholder like AdBanner.
 import { ads } from '../data/site';
+
+interface Props { class?: string }
+const { class: extra = '' } = Astro.props;
+const dev = import.meta.env.DEV;
 ---
-<section class="ad-slot native-ad" aria-label="Sponsored content" data-native-ad hidden>
+<section
+  class:list={['ad-slot', 'native-ad', extra, { 'ad-slot--preview': dev }]}
+  aria-label="Sponsored content"
+  data-native-ad
+  hidden={!dev}
+>
   <p class="ad-label">SPONSORED</p>
-  <div class="native-ad__host"><div id={ads.native.container}></div></div>
+  <div class="native-ad__host">
+    <div id={ads.native.container}></div>
+    {dev && <span class="ad-preview">Native ad space</span>}
+  </div>
 </section>
 
 <script is:inline define:vars={{ ads }}>

@@ -2,9 +2,9 @@
 
 export const site = {
   name: 'StudyShelf',
-  tagline: 'Find a game, jump in, and make the most of your break.',
+  tagline: 'Your shelf for studying, with a Break Room for when you need to cool off.',
   description:
-    'StudyShelf is a browsable library of browser games, puzzles, and useful web tools.',
+    'StudyShelf is a study companion with a Break Room for short, refreshing breaks.',
   supportEmail: 'support@studyshelf.org',
 };
 

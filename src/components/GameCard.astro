@@ -1,4 +1,7 @@
 ---
+// One square tile on the Break Room shelf: the title's logo, with its name
+// and description sliding in on hover. Tiles without a logo show an emoji
+// and the name instead.
 import { games, type Game } from '../data/games';
 import { url } from '../lib/url';
 
@@ -6,35 +9,32 @@ interface Props { game: Game }
 const { game } = Astro.props;
 
 // "New" badge: added in the last 14 days (checked at build time), but never
-// for the very first batch of games, so the launch library isn't all "New".
+// for the very first batch, so the launch shelf isn't all "New".
 const firstBatch = games.reduce((min, g) => (g.added < min ? g.added : min), game.added);
 const isNew =
   game.added > firstBatch &&
   Date.now() - new Date(game.added).getTime() < 14 * 24 * 60 * 60 * 1000;
 ---
 <a
-  class="source-card"
-  href={url(`/sources/${game.slug}/`)}
+  class:list={['tile', { 'tile--noimg': !game.image }]}
+  href={url(`/break/${game.slug}/`)}
   style={`--tile-color:${game.color ?? '#17263a'}`}
   aria-label={`Open ${game.name}. ${game.description}`}
   data-name={game.name.toLowerCase()}
   data-category={game.category}
   data-description={game.description.toLowerCase()}
 >
-  {isNew && <span class="source-card__badge source-card__badge--new" aria-hidden="true">✦ New</span>}
-  {game.image && (
-    <img
-      class="source-card__image"
-      src={url(game.image)}
-      alt=""
-      loading="lazy"
-      decoding="async"
-      onerror="this.nextElementSibling.hidden=false;this.remove()"
-    />
+  {game.image ? (
+    <img class="tile__img" src={url(game.image)} alt="" width="320" height="320" loading="lazy" decoding="async" />
+  ) : (
+    <>
+      <span class="tile__emoji" aria-hidden="true">{game.emoji ?? '📚'}</span>
+      <span class="tile__label">{game.name}</span>
+    </>
   )}
-  <span class="source-card__fallback" aria-hidden="true" hidden={!!game.image}>{game.emoji ?? '🎮'}</span>
-  <span class="source-card__overlay">
-    <span class="source-card__title">{game.name}</span>
-    <span class="source-card__description">{game.description}</span>
+  {isNew && <span class="tile__badge" aria-hidden="true">New</span>}
+  <span class="tile__overlay" aria-hidden="true">
+    <span class="tile__name">{game.name}</span>
+    <span class="tile__desc">{game.description}</span>
   </span>
 </a>

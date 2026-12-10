@@ -1,12 +1,13 @@
-// The game library. Every entry here gets a card on the home page
-// and its own page at /sources/<slug>/.
+// The Break Room shelf. Every entry gets a card on /break/ and its own
+// page at /break/<slug>/.
 //
-// Two ways to add a game:
-//   1. Self-hosted: put the game's files in public/play/<slug>/ (with an index.html)
-//      and set  embed: '/play/<slug>/'
-//   2. External: set  embed  to the full URL of an embeddable game page.
+// Ways to add one:
+//   1. Flash (.swf): see src/data/flash-games.ts (one row each).
+//   2. HTML build: put its files in public/apps/<slug>/ (with an index.html)
+//      and set  embed: '/apps/<slug>/'
+//   3. External: set  embed  to the full URL of an embeddable page.
 //
-// Thumbnails go in public/thumbs/<slug>.png (16:9, about 640x360). If the image
+// Card images go in public/thumbs/<slug>.jpg (4:3 works well). If the image
 // is missing, the card shows `emoji` on a `color` gradient instead.
 
 export interface Game {
@@ -14,8 +15,8 @@ export interface Game {
   name: string;          // display name
   description: string;   // one or two sentences
   category: Category;
-  embed: string;         // '/play/<slug>/' or 'https://...'
-  image?: string;        // '/thumbs/<slug>.png'
+  embed: string;         // '/apps/<slug>/', a Flash viewer link, or 'https://...'
+  image?: string;        // '/thumbs/<slug>.jpg'
   color?: string;        // tile background, e.g. '#3b6fb5'
   emoji?: string;        // fallback art, e.g. '🧩'
   controls?: string;     // shown under the player
@@ -38,6 +39,33 @@ export const categories = [
 ] as const;
 export type Category = (typeof categories)[number];
 
+// Shown first on the Break Room shelf, in this order. Everything else follows
+// A–Z, and titles without a card image go last.
+export const favorites = [
+  'bloons-tower-defence-4',
+  'the-fancy-pants-adventure-2',
+  'duck-life-4',
+  'learn-to-fly-3',
+  'kingdom-rush',
+  'riddle-school',
+  'worlds-hardest',
+  'papas-pizzeria',
+  'the-impossible-quiz',
+  'age-of-war',
+  'henry-stickmin-escaping-the-prison',
+  'super-mario-63',
+  'earn-to-die',
+  'shopping-cart-hero-3',
+  'qwop',
+  'super-smash-flash',
+  'hobo',
+  'crush-the-castle-2',
+  'interactive-buddy',
+  'strike-force-heroes',
+  'motherload',
+  'line-rider',
+];
+
 import { flashGames } from './flash-games';
 
 export const games: Game[] = [
@@ -49,8 +77,8 @@ export const games: Game[] = [
   //   name: 'Block Drop',
   //   description: 'Stack falling blocks and clear lines before the board fills up.',
   //   category: 'Puzzle',
-  //   embed: '/play/block-drop/',
-  //   image: '/thumbs/block-drop.png',
+  //   embed: '/apps/block-drop/',
+  //   image: '/thumbs/block-drop.jpg',
   //   color: '#3b6fb5',
   //   emoji: '🧱',
   //   controls: 'Arrow keys to move and rotate. Space to drop.',

@@ -1,0 +1,1108 @@
+{
+ "achievement-unlocked": {
+  "id": "140c4ef1-4661-400b-8973-9dd7362a1158",
+  "title": "Achievement Unlocked",
+  "developer": "John Cooney / jmtb02",
+  "score": 104.0,
+  "term": "Achievement Unlocked"
+ },
+ "achievement-unlocked-2": {
+  "id": "b0d5a215-c9f3-41f4-9e3d-871d1281190c",
+  "title": "Achievement Unlocked 2",
+  "developer": "John Cooney / jmtb02",
+  "score": 103.9,
+  "term": "Achievement Unlocked 2"
+ },
+ "achievement-unlocked-3": {
+  "id": "fcfccf16-a88b-4ead-987a-784412624951",
+  "title": "Achievement Unlocked 3",
+  "developer": "John Cooney / jmtb02; James Pearmain / Jimp; RonJohn; Tasselfoot",
+  "score": 103.9,
+  "term": "Achievement Unlocked 3"
+ },
+ "age-of-defense-8": {
+  "id": "066df5db-52fe-458a-8023-4f8b52d11dff",
+  "title": "Age of Defense 8",
+  "developer": "Belugerin Studios; Arief Raditya P.; Awaken Dreams Studios",
+  "score": 104.2,
+  "term": "Age of Defense 8"
+ },
+ "age-of-war": {
+  "id": "c85ff4e3-1e2d-4b4e-8c4f-958d9db4aff2",
+  "title": "Age of War",
+  "developer": "Louis-Simon M\u00e9nard / Louissi; Kyriacos Omerou / CyprusX",
+  "score": 104.5,
+  "term": "Age of War"
+ },
+ "alien-hominid": {
+  "id": "08143aa7-f3ae-45b0-a1d4-afa4ac44c845",
+  "title": "Alien Hominid",
+  "developer": "Dan Paladin / Synj; Tom Fulp; FDA",
+  "score": 104.3,
+  "term": "Alien Hominid"
+ },
+ "animator": {
+  "id": "00cbccdb-68c9-4439-81ea-08865016264c",
+  "title": "Animator vs. Animation",
+  "developer": "Alan Becker / noogai",
+  "score": 133.9,
+  "term": "animator vs animation"
+ },
+ "animator-2": {
+  "id": "ca1b2e37-a4d3-569e-64a4-332902e85daf",
+  "title": "Animator vs. Animation II",
+  "developer": "Alan Becker / noogai",
+  "score": 133.8,
+  "term": "animator vs animation 2"
+ },
+ "bloons": {
+  "id": "fe4ad6ce-74ab-4756-8ca3-0d0a755d2c16",
+  "title": "Bloons",
+  "developer": "Ninja Kiwi",
+  "score": 134.7,
+  "term": "bloons"
+ },
+ "bloons-super-monkey": {
+  "id": "b53fcf3c-d5ee-4c9a-b231-a2000cc572c2",
+  "title": "Bloons Super Monkey",
+  "developer": "Ninja Kiwi",
+  "score": 104.0,
+  "term": "Bloons Super Monkey"
+ },
+ "bloons-tower-defence": {
+  "id": "a3c36860-3c29-43f0-8b8a-a527913f909d",
+  "title": "Bloons TD",
+  "developer": "Ninja Kiwi",
+  "score": 134.6,
+  "term": "bloons tower defense"
+ },
+ "bloons-tower-defence-2": {
+  "id": "4b2c8ed5-4232-41e7-afb0-3c1f9bfe8ce8",
+  "title": "Bloons TD 2",
+  "developer": "Ninja Kiwi",
+  "score": 134.4,
+  "term": "bloons tower defense 2"
+ },
+ "bloons-tower-defence-3": {
+  "id": "4d752085-81b5-4ae6-85b1-2b93801d91ac",
+  "title": "Bloons TD 3",
+  "developer": "Ninja Kiwi",
+  "score": 134.4,
+  "term": "bloons tower defense 3"
+ },
+ "bloons-tower-defence-4": {
+  "id": "46b80e7b-eb06-4046-be19-5bb184239249",
+  "title": "Bloons TD 4",
+  "developer": "Ninja Kiwi",
+  "score": 134.4,
+  "term": "bloons tower defense 4"
+ },
+ "bloons-tower-defence-5": {
+  "id": "07921a2f-26fd-4364-9671-ee0c8d256ec1",
+  "title": "Bloons TD 5",
+  "developer": "Ninja Kiwi",
+  "score": 134.4,
+  "term": "bloons tower defense 5"
+ },
+ "bloxorz": {
+  "id": "bda1e0d7-145f-4c64-b354-bafbc68ccb75",
+  "title": "Bloxorz",
+  "developer": "Damien Clarke; DX Interactive",
+  "score": 104.7,
+  "term": "Bloxorz"
+ },
+ "bob-the-robber": {
+  "id": "b14aa5c8-edfe-3278-2dd6-a8f1cfcd5c32",
+  "title": "Bob the Robber",
+  "developer": "Flazm; Alexey Davydov; George Studenikin; Darya Kulichkova; Alexander Ahura / Ahuraster",
+  "score": 104.3,
+  "term": "Bob the Robber"
+ },
+ "boxhead-rooms": {
+  "id": "060bcda8-e7fe-4f4c-86ab-dd7817f05e20",
+  "title": "Boxhead: 2Play Rooms",
+  "developer": "Sean Cooper",
+  "score": 104.0,
+  "term": "boxhead 2play"
+ },
+ "boxhead-the-zombie-wars": {
+  "id": "13c2f6df-12b3-4ec4-ad0c-7c11e6e02c57",
+  "title": "Boxhead: The Zombie Wars",
+  "developer": "Sean Cooper",
+  "score": 103.8,
+  "term": "boxhead zombie wars"
+ },
+ "bubble-tanks": {
+  "id": "d11f72b6-2633-484d-b049-ee13b6a92361",
+  "title": "Bubble Tanks",
+  "developer": "Hero Interactive",
+  "score": 104.4,
+  "term": "Bubble Tanks"
+ },
+ "bubble-tanks-2": {
+  "id": "ee207da5-1ced-4e12-8f96-2ced3073b352",
+  "title": "Bubble Tanks II",
+  "developer": "Hero Interactive",
+  "score": 104.2,
+  "term": "Bubble Tanks 2"
+ },
+ "build-the-bridge": {
+  "id": "4f839aeb-1bbb-4803-ae27-9ccfef2bacd0",
+  "title": "Build the Bridge",
+  "developer": "",
+  "score": 104.2,
+  "term": "Build the Bridge"
+ },
+ "canabalt": {
+  "id": "ca5c0488-f894-4f2f-b92c-95ec4f836eaa",
+  "title": "Canabalt",
+  "developer": "Adam Saltsman / Adam Atomic",
+  "score": 104.6,
+  "term": "Canabalt"
+ },
+ "checkers": {
+  "id": "9e36c89a-e981-45d4-ae53-fc4b7c06887d",
+  "title": "Checkers Fun!",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "commando": {
+  "id": "4f6ddbff-59a7-4580-b937-fd08531ba9c3",
+  "title": "- :: Commando :: -",
+  "developer": "VENGEANCE-GGG",
+  "score": 104.6,
+  "term": "commando"
+ },
+ "commando-2": {
+  "id": "242dedc0-431a-4e4e-990c-58fe3c8ef740",
+  "title": "Commando 2",
+  "developer": "Macrojoy",
+  "score": 104.5,
+  "term": "Commando 2"
+ },
+ "crush-the-castle": {
+  "id": "a9c12944-f679-4aca-a803-8846d54b2f99",
+  "title": "Crush the Castle",
+  "developer": "Joey Betz; Chris Condon / ConArtist",
+  "score": 104.2,
+  "term": "Crush the Castle"
+ },
+ "crush-the-castle-2": {
+  "id": "3ec21252-5f78-4960-a3ef-1c32fec8df74",
+  "title": "Crush the Castle 2",
+  "developer": "Joey Betz",
+  "score": 104.1,
+  "term": "Crush the Castle 2"
+ },
+ "crush-the-castle-pack": {
+  "id": "3f0e14fc-e604-4f7d-8e2b-7152daafdac4",
+  "title": "Crush the Castle Players Pack",
+  "developer": "Joey Betz; Chris Condon / ConArtist",
+  "score": 103.5,
+  "term": "crush castle players pack"
+ },
+ "cursed-treasure": {
+  "id": "a8a05b29-9953-19d8-254c-b9e6b4d6e448",
+  "title": "Cursed Treasure: Don't Touch My Gems!",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "dad-n-me": {
+  "id": "20faf610-9f0d-40c9-91f6-3cf07a4e9d0b",
+  "title": "Dad 'n Me",
+  "developer": "Dan Paladin / Synj; Tom Fulp; Dustin McLean / Dustball",
+  "score": 104.6,
+  "term": "dad n me"
+ },
+ "demolition-city-2": {
+  "id": "5059d85e-fa91-93c0-7a10-a71551a7ab49",
+  "title": "Demolition City 2",
+  "developer": "Armor Games; Joey Betz",
+  "score": 104.2,
+  "term": "Demolition City 2"
+ },
+ "desktop-tower-defense": {
+  "id": "0f691c8b-57ff-45e3-a063-f807d2365c26",
+  "title": "Desktop Tower Defense",
+  "developer": "HandDrawnGames.com",
+  "score": 104.0,
+  "term": "Desktop Tower Defense"
+ },
+ "dino-run": {
+  "id": "982d3b8e-1a40-4f55-8f08-2ee169ea19f4",
+  "title": "Dino Run",
+  "developer": "PixelJam Games",
+  "score": 104.6,
+  "term": "Dino Run"
+ },
+ "dont-shoot-the-puppy": {
+  "id": "2d284361-f324-4504-b2da-6df7fc7f2bbe",
+  "title": "Don't Shoot The Puppy",
+  "developer": "RRRRThat's5Rs",
+  "score": 104.0,
+  "term": "shoot the puppy"
+ },
+ "doom": {
+  "id": "b9f009c3-022a-4e53-8822-898a0b13944c",
+  "title": "DOOM",
+  "developer": "Mike",
+  "score": 104.8,
+  "term": "Doom"
+ },
+ "duck-life-1": {
+  "id": "c47c045e-f1c5-4f16-befb-98aaf80cb920",
+  "title": "Duck Life",
+  "developer": "Wix Games",
+  "score": 104.5,
+  "term": "duck life"
+ },
+ "duck-life-2-world-champion": {
+  "id": "21ed7be1-1eac-4b62-adb6-0a88ae1fa2ac",
+  "title": "Duck Life 2: World Champion",
+  "developer": "Wix Games",
+  "score": 103.7,
+  "term": "duck life 2"
+ },
+ "duck-life-3-evolution": {
+  "id": "37011093-bd46-4385-98d1-4cda53724620",
+  "title": "Duck Life 3: Evolution",
+  "developer": "Wix Games",
+  "score": 104.0,
+  "term": "duck life 3"
+ },
+ "duck-life-4": {
+  "id": "e41bbfa1-1de6-41e8-81ff-a1012d00143c",
+  "title": "Duck Life 4",
+  "developer": "Wix Games",
+  "score": 104.5,
+  "term": "Duck Life 4"
+ },
+ "earn-to-die": {
+  "id": "7756caf4-10ba-46d6-a664-7e4204c03c1e",
+  "title": "Earn to Die",
+  "developer": "Toffee Games",
+  "score": 104.5,
+  "term": "Earn to Die"
+ },
+ "electricman-2": {
+  "id": "cf29b65d-e3e9-4da9-8201-d76de38736ea",
+  "title": "Electricman 2: The Tournament of Voltagen",
+  "developer": "Damien Clarke",
+  "score": 43.0,
+  "term": "Electricman 2"
+ },
+ "elephant-quest": {
+  "id": "1e2f9810-f19f-4caa-bedb-1124ab04a630",
+  "title": "Elephant Quest",
+  "developer": "John Cooney / jmtb02; James Pearmain / Jimp",
+  "score": 104.3,
+  "term": "Elephant Quest"
+ },
+ "empires-of-arkeia": {
+  "id": "51d42ec0-a69a-ead9-ab49-73fea75fabd9",
+  "title": "Empires of Arkeia",
+  "developer": "Sam Raski",
+  "score": 104.2,
+  "term": "Empires of Arkeia"
+ },
+ "epic-battle-fantasy": {
+  "id": "64e3213b-9c15-454f-9f4f-7de04b699caa",
+  "title": "Epic Battle Fantasy",
+  "developer": "Matt Roszak / Kupo Games / kupo707 / Matt-likes-swords",
+  "score": 104.0,
+  "term": "Epic Battle Fantasy"
+ },
+ "exit-path": {
+  "id": "3d5facde-557d-45eb-91ac-7415b4d37cee",
+  "title": "Exit Path",
+  "developer": "John Cooney / jmtb02",
+  "score": 104.5,
+  "term": "Exit Path"
+ },
+ "extreme-pamplona": {
+  "id": "43869feb-f27b-2a12-b704-a98aaa08a9a6",
+  "title": "Extreme Pamplona",
+  "developer": "Plug-in Media",
+  "score": 104.2,
+  "term": "Extreme Pamplona"
+ },
+ "factory-balls": {
+  "id": "da033318-11cc-420c-8742-e67d326414d4",
+  "title": "Factory Balls",
+  "developer": "Bart Bonte",
+  "score": 104.3,
+  "term": "Factory Balls"
+ },
+ "fish-tales-2": {
+  "id": "70fbadac-26b6-45fe-8f33-b72ae34f8908",
+  "title": "Fish Tales 2",
+  "developer": "",
+  "score": 104.4,
+  "term": "Fish Tales 2"
+ },
+ "fish-tales-deluxe-edition": {
+  "id": "42b843f8-1534-37a1-372c-4b6875525be2",
+  "title": "Fish Tales: Deluxe Edition",
+  "developer": "Oleg Skutte / \u041e\u043b\u0435\u0433 \u0421\u043a\u0443\u0442\u0442\u0435 / Dead_Thunder",
+  "score": 103.8,
+  "term": "fish tales deluxe"
+ },
+ "flash-sonic": {
+  "id": "aab8ff04-e593-47c9-8186-a9e7c72f668e",
+  "title": "Ultimate Flash Sonic",
+  "developer": "Menace.ch / Dennis-Gid",
+  "score": 29.0,
+  "term": "Flash Sonic"
+ },
+ "fragger": {
+  "id": "73c12448-fa0e-488b-9fba-ba1d4a6a7159",
+  "title": "Fragger",
+  "developer": "Harold Brenes",
+  "score": 104.7,
+  "term": "Fragger"
+ },
+ "gemcraft": {
+  "id": "22dbcb0d-7c9d-4b5c-8133-681be739ba04",
+  "title": "GemCraft",
+  "developer": "Game in a Bottle",
+  "score": 104.6,
+  "term": "GemCraft"
+ },
+ "gotham-city-rush": {
+  "id": "761bf900-e640-485b-b102-0701b383c5b7",
+  "title": "Gotham City Rush",
+  "developer": "WeirdBeard Games",
+  "score": 104.2,
+  "term": "Gotham City Rush"
+ },
+ "gravity-duck": {
+  "id": "e8e76105-8e0b-4e89-99c8-3f9d6710dd8d",
+  "title": "Gravity Duck",
+  "developer": "Woblyware",
+  "score": 104.4,
+  "term": "Gravity Duck"
+ },
+ "henry-stickmin-breaking-the-bank": {
+  "id": "284d232b-180c-4329-8ca6-3a5f2d9c679f",
+  "title": "Breaking the Bank",
+  "developer": "Puffballs United",
+  "score": 134.2,
+  "term": "breaking the bank"
+ },
+ "henry-stickmin-escaping-the-prison": {
+  "id": "600f6a00-e304-418d-a4ce-bfa611109d48",
+  "title": "Escaping the Prison",
+  "developer": "Puffballs United",
+  "score": 134.1,
+  "term": "escaping the prison"
+ },
+ "henry-stickmin-stealing-the-diamond": {
+  "id": "ea56315b-1144-41fe-9925-4bce200ff76c",
+  "title": "Stealing the Diamond",
+  "developer": "Puffballs United",
+  "score": 134.0,
+  "term": "stealing the diamond"
+ },
+ "hobo": {
+  "id": "cdf6b906-74c7-4c6a-bdc2-93bc0a15708d",
+  "title": "Hobo",
+  "developer": "SeethingSwarm",
+  "score": 104.8,
+  "term": "Hobo"
+ },
+ "hobo-2": {
+  "id": "d1af24ac-1a19-45f1-8ba6-8ebddabfc3a6",
+  "title": "Hobo Prison Brawl",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "hobo-3": {
+  "id": "2fc74459-68e2-36a1-d1c8-2ac8e01301dd",
+  "title": "Hobo 3: Wanted",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "interactive-buddy": {
+  "id": "2352d025-15b6-43b0-b44f-160b4a6cc456",
+  "title": "Interactive Buddy",
+  "developer": "Shock Value",
+  "score": 104.2,
+  "term": "Interactive Buddy"
+ },
+ "jelly-go": {
+  "id": "47960cae-dddd-e3f1-2078-14c19c8069a0",
+  "title": "JellyGo!",
+  "developer": "avoxgames; Saburu",
+  "score": 104.7,
+  "term": "jelly go"
+ },
+ "kingdom-rush": {
+  "id": "c1470589-a415-4754-974a-2effb090e243",
+  "title": "Kingdom Rush",
+  "developer": "Ironhide Game Studio",
+  "score": 104.4,
+  "term": "Kingdom Rush"
+ },
+ "learn-to-fly": {
+  "id": "11ee16a3-dadb-4d54-84dd-a3dcf124ee1d",
+  "title": "Learn to Fly",
+  "developer": "Light Bringer",
+  "score": 134.4,
+  "term": "learn to fly"
+ },
+ "learn-2-fly": {
+  "id": "891ac9f2-93da-4141-bd51-6a61c4aeea38",
+  "title": "Learn 2 Fly",
+  "developer": "Light Bringer",
+  "score": 134.4,
+  "term": "learn to fly 2"
+ },
+ "learn-to-fly-3": {
+  "id": "95b9df8c-59ce-45d1-ae0b-696e190d9e14",
+  "title": "Learn to Fly 3",
+  "developer": "Light Bringer Games",
+  "score": 134.3,
+  "term": "learn to fly 3"
+ },
+ "line-rider": {
+  "id": "b6633894-2e45-4317-beda-e33f4ef1a4e2",
+  "title": "Line Rider Beta 1",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "mad-arrow": {
+  "id": "35b8523c-1563-71d0-031f-36822b3e32fc",
+  "title": "MadArrow",
+  "developer": "Anton Pendur",
+  "score": 4.6,
+  "term": "mad arrow"
+ },
+ "monster-slayers": {
+  "id": "d2e6b7b7-455d-4887-4004-5f726ae3bf6d",
+  "title": "Monster Slayers",
+  "developer": "Sim YC / Nerdook",
+  "score": 104.2,
+  "term": "Monster Slayers"
+ },
+ "motherload": {
+  "id": "2d21f724-00d5-49cd-bb48-0cf0a0abfea5",
+  "title": "MotherLoad",
+  "developer": "XGen Studios",
+  "score": 104.5,
+  "term": "Motherload"
+ },
+ "n": {
+  "id": "b3bd2f73-848b-4ced-9f22-d5475184b35d",
+  "title": "N",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "nanaca-crash": {
+  "id": "cac2b650-9821-410d-837a-a7cf1d12fe49",
+  "title": "NANACA\u2020CRASH!!",
+  "developer": "Helgoland; WillPlus ltd",
+  "score": 104.5,
+  "term": "Nanaca Crash"
+ },
+ "noitcelfer": {
+  "id": "a91bdae2-541e-0381-55ca-f5bba9d6a66d",
+  "title": "noitcelfeR",
+  "developer": "Wix Games",
+  "score": 104.5,
+  "term": "Noitcelfer"
+ },
+ "obey": {
+  "id": "857146c6-00e4-4f8e-9815-a04e0145e189",
+  "title": "Obey The Game",
+  "developer": "John Cooney / jmtb02",
+  "score": 104.3,
+  "term": "obey"
+ },
+ "pacman": {
+  "id": "1bae4689-5b90-4354-96e2-ebce7b1d7476",
+  "title": "Pac-Man",
+  "developer": "",
+  "score": 104.7,
+  "term": "pac man"
+ },
+ "pandemic-2": {
+  "id": "b4041c65-2163-4684-b468-fde122332dff",
+  "title": "Pandemic II",
+  "developer": "Dark Realm Studios",
+  "score": 104.5,
+  "term": "Pandemic 2"
+ },
+ "papa-louie-when-pizzas-attack": {
+  "id": "62e21497-738d-0335-19b4-9df881f77fe1",
+  "title": "Papa Louie: When Pizzas Attack!",
+  "developer": "Flipline Studios",
+  "score": 133.6,
+  "term": "papa louie pizzas attack"
+ },
+ "papas-pizzeria": {
+  "id": "279b23ca-c7f3-4f56-a02f-3752ec7c5c5d",
+  "title": "Papa's Pizzeria",
+  "developer": "Flipline Studios",
+  "score": 104.2,
+  "term": "Papas Pizzeria"
+ },
+ "pc-breakdown": {
+  "id": "cf497521-a41c-4332-b41e-949730bf8f83",
+  "title": "Metele Al Ordenata",
+  "developer": "Javi Hern\u00e1ndez Hern\u00e1ndez",
+  "score": 104.1,
+  "term": "pc breakdown"
+ },
+ "penguin-diner": {
+  "id": "ca2ffd0b-9c7d-443d-85da-e988c409d920",
+  "title": "Penguin Diner",
+  "developer": "Bigwig Media",
+  "score": 104.3,
+  "term": "Penguin Diner"
+ },
+ "penguin-diner-2": {
+  "id": "87b7e9cd-40b3-74e5-4db3-369ff0d3032c",
+  "title": "Penguin Diner 2",
+  "developer": "Bigwig Media",
+  "score": 104.2,
+  "term": "Penguin Diner 2"
+ },
+ "pipe-riders": {
+  "id": "5f8dfb6b-3f07-8823-997d-cf398065dc48",
+  "title": "Pipe Riders",
+  "developer": "Oslo Albet",
+  "score": 104.5,
+  "term": "Pipe Riders"
+ },
+ "pocket-fighter-nova": {
+  "id": "f8611a4a-e698-340a-9325-3115055e3a97",
+  "title": "Pocket Fighter Nova",
+  "developer": "fizzgame.com",
+  "score": 104.0,
+  "term": "pocket fighter nova"
+ },
+ "portal-flash": {
+  "id": "b0d2b9a9-ab00-465e-b5a3-56031b92f070",
+  "title": "Portal: The Flash Version",
+  "developer": "We Create Stuff",
+  "score": 103.8,
+  "term": "portal flash version"
+ },
+ "qwop": {
+  "id": "d0dee3fc-6bce-49c8-8408-06c763b1109a",
+  "title": "QWOP",
+  "developer": "Bennett Foddy",
+  "score": 104.8,
+  "term": "QWOP"
+ },
+ "raze": {
+  "id": "a1eaf2fb-e162-4972-930b-befd7de2049e",
+  "title": "Raze",
+  "developer": "Sky9 Games",
+  "score": 104.8,
+  "term": "Raze"
+ },
+ "raze-2": {
+  "id": "9475f4d6-57d8-24ff-d9a1-c4e93207c0c0",
+  "title": "Raze 2",
+  "developer": "AddisonR + Juice-Tin",
+  "score": 104.7,
+  "term": "Raze 2"
+ },
+ "recordshop-tycoon": {
+  "id": "7f872d8c-faaa-21b9-126a-617910006ef0",
+  "title": "Recordshop Tycoon",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "red-remover": {
+  "id": "657858dc-4f70-4811-8b10-96b12ffd0a6c",
+  "title": "Red Remover",
+  "developer": "Gaz Thomas",
+  "score": 104.5,
+  "term": "Red Remover"
+ },
+ "riddle-school": {
+  "id": "e76eec88-dac8-4f8e-96e0-bf11ece64140",
+  "title": "Riddle School",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 104.3,
+  "term": "Riddle School"
+ },
+ "riddle-school-2": {
+  "id": "90bc0495-1394-4d37-b7cc-d719595bc083",
+  "title": "Riddle School 2",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 104.2,
+  "term": "Riddle School 2"
+ },
+ "riddle-school-3": {
+  "id": "56e5ae13-cce7-4ef1-9b3d-1997262d15fe",
+  "title": "Riddle School 3",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 104.2,
+  "term": "Riddle School 3"
+ },
+ "riddle-school-4": {
+  "id": "a8359b10-2a95-4e70-a5e9-532f0fedcf6a",
+  "title": "Riddle School 4",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 104.2,
+  "term": "Riddle School 4"
+ },
+ "riddle-school-5": {
+  "id": "3559a164-c432-4ae4-b087-bf36ad716483",
+  "title": "Riddle School 5",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 104.2,
+  "term": "Riddle School 5"
+ },
+ "riddle-school-transfer": {
+  "id": "483faf0e-8692-4267-8e5a-3e2ed30bcd63",
+  "title": "Riddle Transfer",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 134.2,
+  "term": "riddle transfer"
+ },
+ "riddle-school-transfer-2": {
+  "id": "a16950d2-d4fb-4f74-9b2a-eb88d6b77307",
+  "title": "Riddle Transfer 2",
+  "developer": "Jonochrome / JonBro / TehJonBro",
+  "score": 134.2,
+  "term": "riddle transfer 2"
+ },
+ "rollercoaster-creator": {
+  "id": "42894a67-0196-413e-b72c-6f8dc41ce588",
+  "title": "Rollercoaster Creator",
+  "developer": "",
+  "score": 104.0,
+  "term": "Rollercoaster Creator"
+ },
+ "rubiks-cube": {
+  "id": "15a5ac3e-4a2d-4c8b-8b2d-ceba8bf56fe5",
+  "title": "Rubik's Cube",
+  "developer": "",
+  "score": 104.4,
+  "term": "rubik"
+ },
+ "scrap-metal-heroes": {
+  "id": "ebbb5691-883e-dc7b-e0d1-ebc7932e5a30",
+  "title": "Scrap Metal Heroes",
+  "developer": "Overworld Labs",
+  "score": 104.1,
+  "term": "Scrap Metal Heroes"
+ },
+ "shift": {
+  "id": "4abcd7b9-d22b-4abe-9e8e-b8576aa0e0e0",
+  "title": "SHIFT",
+  "developer": "Armor Games; Antony Lavelle / Tony / The-EXP; Chris Ignatov / Nqkoi1; Dan Paladin / Synj; Anthony Kakanskas; Joel Atkinson",
+  "score": 104.8,
+  "term": "Shift"
+ },
+ "shift-2": {
+  "id": "64d5c8a4-c6a7-44d7-bf41-a03b5e244b1a",
+  "title": "SHIFT 2",
+  "developer": "Armor Games; Antony Lavelle / Tony / The-EXP; Chris Ignatov / Nqkoi1; Joel Atkinson; Theorichalcon",
+  "score": 104.7,
+  "term": "Shift 2"
+ },
+ "shift-3": {
+  "id": "a053661d-82fb-4a78-9356-b8df2a44f511",
+  "title": "SHIFT 3",
+  "developer": "Armor Games; Antony Lavelle / Tony / The-EXP; Dan McNeely; Chris Ignatov / Nqkoi1; Brad Borne / Borne Games / DrNeroCF; Matte Bell; Dan Paladin / Synj; Dereks; Mihai Sorohan",
+  "score": 104.7,
+  "term": "Shift 3"
+ },
+ "shift-4": {
+  "id": "bb5f0c83-b073-4347-b9b9-a88c61e6353e",
+  "title": "SHIFT 4",
+  "developer": "Armor Games; Antony Lavelle / Tony / The-EXP; Chris Ignatov / Nqkoi1; Chris O'Neill / Oney / OneyNG; Arin Hanson / Egoraptor; Ciyfox; Joel Atkinson; Spanone; Stig Goldenbullet; Dan McNeely; John Cooney / jmtb02",
+  "score": 104.7,
+  "term": "Shift 4"
+ },
+ "shopping-cart-hero": {
+  "id": "a56d7c08-c9fc-4d5d-b55e-c930c5762370",
+  "title": "Shopping Cart Hero",
+  "developer": "MonkeyWantBanana",
+  "score": 104.1,
+  "term": "Shopping Cart Hero"
+ },
+ "shopping-cart-hero-3": {
+  "id": "7d015280-0b40-066a-1925-7cc509e03d45",
+  "title": "Shopping Cart Hero 3",
+  "developer": "MonkeyWantBanana",
+  "score": 104.0,
+  "term": "Shopping Cart Hero 3"
+ },
+ "ultimate-showdown": {
+  "id": "6fdeba1a-d166-4f91-83a5-8d7106e64c52",
+  "title": "The Ultimate Showdown of Ultimate Destiny",
+  "developer": "altffour; Neil Cicierega / Trapezoid",
+  "score": 103.0,
+  "term": "ultimate showdown"
+ },
+ "snail-bob": {
+  "id": "8222f881-c300-de7f-1398-0f918f30c8db",
+  "title": "Snail Bob",
+  "developer": "Andrey Kovalishin; Maxim Yurchenko; Dmitry Petyakin",
+  "score": 104.5,
+  "term": "Snail Bob"
+ },
+ "snake": {
+  "id": "4a55d3b3-e700-4474-8654-df2da8d79b9a",
+  "title": "Snake (Neave)",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "sonny": {
+  "id": "5e8a6a82-4b99-4a5a-a316-bf40515082e2",
+  "title": "Sonny",
+  "developer": "Imagery Media",
+  "score": 104.8,
+  "term": "Sonny"
+ },
+ "sonny-2": {
+  "id": "641e9697-f161-42c8-b9eb-b0b06c5ca5aa",
+  "title": "Sonny 2",
+  "developer": "Jakrin Juangbhanich; Philipp Knothe; David Orr; William Arbuckle; Joan C.G.; Andrew Dennis / Andy Dennis / andyopus; Mandi N.",
+  "score": 104.7,
+  "term": "Sonny 2"
+ },
+ "steambirds": {
+  "id": "daaf0f50-ef42-4c2d-5f57-38aab74e3440",
+  "title": "SteamBirds",
+  "developer": "Andy Moore; Daniel Cook; Jordan Fehr; Danny Baranowsky",
+  "score": 104.5,
+  "term": "Steambirds"
+ },
+ "stick-rpg": {
+  "id": "bbd64607-aac2-4c3e-b701-fa6d1b5d2fb8",
+  "title": "Stick RPG",
+  "developer": "XGen Studios",
+  "score": 74.5,
+  "term": "stick rpg"
+ },
+ "storm-the-house": {
+  "id": "906662f5-95e3-4853-9872-998b71ab1189",
+  "title": "Storm the House",
+  "developer": "IvoryDrive",
+  "score": 104.2,
+  "term": "Storm the House"
+ },
+ "storm-the-house-2": {
+  "id": "40614fda-a989-4d64-9ff5-14480ac2361e",
+  "title": "Storm the House 2",
+  "developer": "IvoryDrive",
+  "score": 104.2,
+  "term": "Storm the House 2"
+ },
+ "strike-force-heroes": {
+  "id": "fdee4800-b5c9-49e0-b19e-22f2b0ccab68",
+  "title": "Strike Force Heroes",
+  "developer": "Sky9 Games",
+  "score": 104.0,
+  "term": "Strike Force Heroes"
+ },
+ "strikeforce-kitty": {
+  "id": "907f029d-9cf2-4222-86e8-89a2a22464e5",
+  "title": "StrikeForce Kitty",
+  "developer": "Deqaf Studio / MARTINIRosso",
+  "score": 104.2,
+  "term": "StrikeForce Kitty"
+ },
+ "strikeforce-kitty-2": {
+  "id": "e50228b4-79bf-4842-a014-c7d1faabc331",
+  "title": "StrikeForce Kitty 2",
+  "developer": "Deqaf Studio / MARTINIRosso",
+  "score": 104.0,
+  "term": "StrikeForce Kitty 2"
+ },
+ "strikeforce-kitty-last-stand": {
+  "id": "6089ee66-d304-44e3-b3d7-ab9130732a23",
+  "title": "StrikeForce Kitty: Last Stand",
+  "developer": "Deqaf Studio / MARTINIRosso",
+  "score": 103.6,
+  "term": "strikeforce kitty last stand"
+ },
+ "strikeforce-kitty-league": {
+  "id": "1381f306-003e-a66e-70fd-232039ad4dfa",
+  "title": "StrikeForce Kitty League",
+  "developer": "Deqaf Studio / MARTINIRosso",
+  "score": 103.8,
+  "term": "StrikeForce Kitty League"
+ },
+ "sugar-sugar": {
+  "id": "4b9444a4-5545-4fc3-b03a-48b493d77890",
+  "title": "Sugar, Sugar",
+  "developer": "Bart Bonte",
+  "score": "manual",
+  "term": ""
+ },
+ "sugar-sugar-2": {
+  "id": "491883da-9de2-9670-e0ba-3aa95788f2bb",
+  "title": "Sugar, Sugar 2",
+  "developer": "Bart Bonte",
+  "score": 134.3,
+  "term": "sugar sugar 2"
+ },
+ "sugar-sugar-3": {
+  "id": "f1a6ac14-0f46-aa91-0fa0-97884788239c",
+  "title": "Sugar, Sugar 3",
+  "developer": "Bart Bonte",
+  "score": 134.3,
+  "term": "sugar sugar 3"
+ },
+ "super-mario-63": {
+  "id": "16b04977-f714-4239-b343-b759e16a33af",
+  "title": "Super Mario 63",
+  "developer": "Runouw",
+  "score": 104.3,
+  "term": "Super Mario 63"
+ },
+ "super-mario-bros-crossover-3": {
+  "id": "b0ce771e-7c02-4317-8528-ba48139e2688",
+  "title": "Super Mario Bros. Crossover",
+  "developer": "Exploding Rabbit",
+  "score": 133.7,
+  "term": "super mario bros crossover"
+ },
+ "super-mario-flash-2": {
+  "id": "5e36cb7f-c540-4293-916a-4983d704b991",
+  "title": "Super Mario Flash 2",
+  "developer": "Pouetpu",
+  "score": 104.0,
+  "term": "Super Mario Flash 2"
+ },
+ "super-mario-flash-4": {
+  "id": "d13f6577-e0df-44d9-a675-9e185300a4a9",
+  "title": "Super Mario Flash 4",
+  "developer": "",
+  "score": 104.0,
+  "term": "Super Mario Flash 4"
+ },
+ "super-mario-flash": {
+  "id": "093d797a-6481-4624-9d67-06c1cb7d66a2",
+  "title": "Super Mario Flash",
+  "developer": "Pouetpu",
+  "score": 134.2,
+  "term": "super mario flash"
+ },
+ "super-smash-flash": {
+  "id": "53c978f6-9ddb-4dc5-bf6e-c06f1052bd7f",
+  "title": "Super Smash Flash",
+  "developer": "McLeodGaming",
+  "score": 104.2,
+  "term": "Super Smash Flash"
+ },
+ "tetris": {
+  "id": "d4cc4fe0-5331-4639-af67-8a87ac6a7998",
+  "title": "Tetris N-Blox",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "the-fancy-pants-adventure-1": {
+  "id": "8cbb824f-73f1-49fe-9390-79e2295e4598",
+  "title": "Fancy Pants World 1",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "the-fancy-pants-adventure-2": {
+  "id": "62a45085-51cd-443c-af15-a85ce7b06574",
+  "title": "Fancy Pants World 2",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "the-fancy-pants-adventure-3": {
+  "id": "c5d2c57f-6ab9-481c-9436-901ad7528500",
+  "title": "Fancy Pants World 3",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "the-impossible-quiz": {
+  "id": "228087d3-c291-4a87-82e6-c6ffd3d4d2f6",
+  "title": "The Impossible Quiz",
+  "developer": "Splapp-me-do",
+  "score": 104.0,
+  "term": "The Impossible Quiz"
+ },
+ "the-impossible-quiz-2": {
+  "id": "6b888738-aa97-4abb-a014-f1d99a518796",
+  "title": "The Impossible Quiz 2",
+  "developer": "Splapp-me-do",
+  "score": 104.0,
+  "term": "The Impossible Quiz 2"
+ },
+ "the-last-stand": {
+  "id": "26174ca1-7ad9-4daf-a9a3-34bf48e77f27",
+  "title": "The Last Stand",
+  "developer": "ConArtists",
+  "score": 104.3,
+  "term": "The Last Stand"
+ },
+ "the-last-stand-2": {
+  "id": "b37ed848-c774-4cd0-8ed4-a374b31da4a0",
+  "title": "The Last Stand 2",
+  "developer": "ConArtists",
+  "score": 104.2,
+  "term": "The Last Stand 2"
+ },
+ "worlds-hardest": {
+  "id": "bdcaed29-7db2-4bfc-a384-9de911984d81",
+  "title": "The World's Hardest Game",
+  "developer": "Stephen Critoph",
+  "score": 103.8,
+  "term": "hardest game"
+ },
+ "worlds-hardest-2": {
+  "id": "2d7fd41e-d4a6-9b4b-5bd1-bb05c6628abd",
+  "title": "The World's Hardest Game v2.1",
+  "developer": "Stephen Critoph",
+  "score": 103.5,
+  "term": "hardest game 2"
+ },
+ "thing-thing": {
+  "id": "1bec2d8d-5db3-4b7e-8d07-5b091c03dadc",
+  "title": "Thing Thing",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "thing-thing-2": {
+  "id": "1304d3ae-695f-4814-b036-ef9e85338682",
+  "title": "Thing Thing 2",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "this-is-the-only-level": {
+  "id": "9632e30f-6acc-4ed7-be2f-9f3858832dfe",
+  "title": "This is the Only Level",
+  "developer": "John Cooney / jmtb02",
+  "score": 103.9,
+  "term": "This Is the Only Level"
+ },
+ "this-is-the-only-level-2": {
+  "id": "7f8d882b-c5a8-4234-9d6b-9b1fd924f77e",
+  "title": "This is the Only Level TOO",
+  "developer": "John Cooney / jmtb02",
+  "score": 103.7,
+  "term": "This Is the Only Level 2"
+ },
+ "this-is-the-only-level-3": {
+  "id": "4dd1cd79-b084-4608-aa78-34fb1dc6b36e",
+  "title": "This is the Only Level 3",
+  "developer": "John Cooney / jmtb02; Tasselfoot; James Pearmain / Jimp",
+  "score": 103.8,
+  "term": "This Is the Only Level 3"
+ },
+ "truck-loader": {
+  "id": "caca58e2-8297-fab7-d02d-c7633e8c300f",
+  "title": "Truck Loader",
+  "developer": "Flazm; Alexey Davydov; Anton Subochev; Gennady Kovshenin",
+  "score": 104.4,
+  "term": "Truck Loader"
+ },
+ "truck-loader-2": {
+  "id": "48a17644-74a9-161f-de73-1d6134df3665",
+  "title": "Truck Loader 2",
+  "developer": "Flazm",
+  "score": 104.3,
+  "term": "Truck Loader 2"
+ },
+ "truck-loader-3": {
+  "id": "8bf73a5c-739d-426e-e59e-0f0e74224240",
+  "title": "Truck Loader 3",
+  "developer": "Flazm; Alexey Davydov; Sergey Marchenko; Gennady Kovshenin",
+  "score": 104.3,
+  "term": "Truck Loader 3"
+ },
+ "truck-loader-4": {
+  "id": "f6d9e98c-271c-4d19-9ed7-ed800d103622",
+  "title": "Truck Loader 4",
+  "developer": "Flazm",
+  "score": 104.3,
+  "term": "Truck Loader 4"
+ },
+ "truck-loader-5": {
+  "id": "a19df93b-a5e0-4913-9238-1c4baee88bb9",
+  "title": "Truck Loader 5",
+  "developer": "Flazm",
+  "score": 104.3,
+  "term": "Truck Loader 5"
+ },
+ "upgrade-complete": {
+  "id": "811dfa60-4af8-495a-a934-f557a9237d1e",
+  "title": "Upgrade Complete",
+  "developer": "Antony Lavelle / Tony / The-EXP; Chris Ignatov / Nqkoi1",
+  "score": 104.2,
+  "term": "Upgrade Complete"
+ },
+ "vex": {
+  "id": "ef8f3894-2d20-4a81-9b13-f52e2d1c001c",
+  "title": "Vex",
+  "developer": "Adam Carmichael / Amazing Adam",
+  "score": 104.8,
+  "term": "Vex"
+ },
+ "wake-up-the-box-4": {
+  "id": "89989482-ad15-47f3-8890-484144847485",
+  "title": "Wake Up the Box 4",
+  "developer": "Eugene Karataev; Artem Popov",
+  "score": 104.2,
+  "term": "Wake Up the Box 4"
+ },
+ "warfare-1917": {
+  "id": "4bdd07db-e2ef-4fa1-a35b-d9243a5d79f8",
+  "title": "Warfare 1917",
+  "developer": "ConArtists",
+  "score": 104.4,
+  "term": "Warfare 1917"
+ },
+ "wonderputt": {
+  "id": "24bee98b-29cd-4920-ae6b-806d4042da3c",
+  "title": "Wonderputt",
+  "developer": "Damp Gnat",
+  "score": 104.5,
+  "term": "Wonderputt"
+ },
+ "zombotron": {
+  "id": "4631c974-a5b8-497f-a41a-72bbf83e6c00",
+  "title": "Zombotron",
+  "developer": "AntKarlov / Anton Karlov",
+  "score": 104.5,
+  "term": "Zombotron"
+ },
+ "dont-escape": {
+  "id": "13226445-eaa2-4d55-989b-19963d290fd9",
+  "title": "Don't Escape",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "dont-escape-2": {
+  "id": "d97ec3dc-0673-4451-9e2b-45ce373ecc4d",
+  "title": "Don't Escape 2: The Outbreak",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ },
+ "dont-escape-3": {
+  "id": "b5aefa24-6fb7-4365-96dc-5fc5fc5be4a1",
+  "title": "Don't Escape 3",
+  "developer": "",
+  "score": "manual",
+  "term": ""
+ }
+}
