@@ -15,7 +15,7 @@ const { game } = Astro.props as { game: Game };
 const embedUrl = url(game.embed);
 const isExternal = /^https?:\/\//.test(game.embed);
 ---
-<Layout title={game.name} description={game.description} active="break">
+<Layout title={game.name} description={game.description} active="break" image={game.image}>
   <div class="viewer-bar">
     <a class="back-link" href={url('/break/')}>← Break Room</a>
     <h1>{game.name}</h1>
@@ -58,8 +58,15 @@ const isExternal = /^https?:\/\//.test(game.embed);
     const frame = document.querySelector('[data-frame]');
     const wrap = document.querySelector('[data-frame-wrap]');
     document.querySelector('[data-reload]')?.addEventListener('click', () => { frame.src = frame.src; });
-    document.querySelector('[data-fullscreen]')?.addEventListener('click', async () => {
-      try { await wrap.requestFullscreen(); } catch {}
+    // iPhones can't make a frame fullscreen: there the button opens the
+    // viewer on its own in a new tab instead (fills the whole screen).
+    const fsBtn = document.querySelector('[data-fullscreen]');
+    const enter = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    fsBtn?.addEventListener('click', async () => {
+      if (enter && (document.fullscreenEnabled || document.webkitFullscreenEnabled)) {
+        try { await enter.call(wrap); return; } catch {}
+      }
+      window.open(frame.src, '_blank', 'noopener');
     });
   })();
 </script>

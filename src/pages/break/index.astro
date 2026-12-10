@@ -83,6 +83,9 @@ const AD_AFTER = 8;
     }
 
     search?.addEventListener('input', apply);
+    // Coming back to the page (Back button / reload) can restore the typed
+    // search text; filter again so the shelf matches it.
+    addEventListener('pageshow', apply);
     chips.forEach((chip) => chip.addEventListener('click', () => {
       category = chip.dataset.category;
       chips.forEach((c) => c.classList.toggle('active', c === chip));

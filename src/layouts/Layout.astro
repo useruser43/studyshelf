@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/space-grotesk/wght.css';
 import '../styles/global.css';
 import { site, ads } from '../data/site';
 import { url } from '../lib/url';
@@ -7,21 +9,55 @@ interface Props {
   title?: string;
   description?: string;
   active?: 'home' | 'break' | '';
+  /** Picture for link previews (site path, e.g. /thumbs/x.jpg). */
+  image?: string;
+  /** Keep this page out of search results. */
+  noindex?: boolean;
 }
-const { title, description = site.description, active = '' } = Astro.props;
+const { title, description = site.description, active = '', image, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
+// Safe on every page without breaking the ad scripts: no plugins, no <base> or
+// form hijacking. (GitHub Pages can't send real headers; this is the meta version.)
+const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#080d16" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/bookshelf.svg')} />
+    <link rel="sitemap" href={url('/sitemap.xml')} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary" />
     <title>{pageTitle}</title>
     <script is:inline>
       try { if (localStorage.getItem('studyshelf-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      // Another website showing StudyShelf inside its own frame (clickjacking or
+      // ad fraud): show only a link to the real site instead of the page.
+      (function () {
+        if (window.top === window.self) return;
+        try { if (window.top.location.origin === location.origin) return; } catch {}
+        document.documentElement.dataset.framed = '';
+        addEventListener('DOMContentLoaded', function () {
+          var a = document.createElement('a');
+          a.href = location.href; a.target = '_top'; a.rel = 'noopener'; a.className = 'framed-notice';
+          a.textContent = 'Open StudyShelf';
+          document.body.replaceChildren(a);
+        });
+      })();
     </script>
   </head>
   <body>
@@ -34,7 +70,7 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
         <nav aria-label="Main navigation">
           <a class={active === 'home' ? 'active' : ''} href={url('/')}>Study</a>
           <a class={active === 'break' ? 'active' : ''} href={url('/break/')}>Break Room</a>
-          <button class="theme-toggle" type="button" aria-label="Toggle light mode" data-theme-toggle>◐</button>
+          <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" data-theme-toggle>◐</button>
         </nav>
       </header>
 
@@ -58,12 +94,18 @@ const pageTitle = title ? `${title} · ${site.name}` : site.name;
     </div>
 
     <script is:inline>
-      document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+      (function () {
         const root = document.documentElement;
-        const light = root.dataset.theme !== 'light';
-        if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
-        try { localStorage.setItem('studyshelf-theme', light ? 'light' : 'dark'); } catch {}
-      });
+        const btn = document.querySelector('[data-theme-toggle]');
+        if (!btn) return;
+        btn.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+        btn.addEventListener('click', () => {
+          const light = root.dataset.theme !== 'light';
+          if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+          btn.setAttribute('aria-pressed', String(light));
+          try { localStorage.setItem('studyshelf-theme', light ? 'light' : 'dark'); } catch {}
+        });
+      })();
     </script>
 
     <!-- Adsterra social bar: only on the real domain -->

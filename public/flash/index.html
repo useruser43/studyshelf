@@ -2,52 +2,29 @@
 <!--
   Shared Flash viewer. Every Break Room page embeds this in its iframe as
   flash/index.html?swf=<file>.swf  (the file lives in flash/files/).
-  Ruffle (flash/ruffle/) emulates Flash in the browser; nothing loads from other sites.
+  Ruffle (flash/ruffle/) emulates Flash in the browser.
+  The policy below lets titles reach only this site: many old files carry
+  built-in ad/tracking code (MochiAds, CPMStar, SWFStats...) that would
+  otherwise contact those, now-dead, servers.
 -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="../bookshelf.svg" />
     <title>Viewer</title>
     <style>
       html, body { margin: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
       #viewer, ruffle-player, ruffle-embed { display: block; width: 100%; height: 100%; }
-      .error { display: grid; place-items: center; height: 100%; color: #9aadc4; font: 14px "DM Sans", system-ui, sans-serif; }
+      .error { display: grid; place-content: center; gap: 8px; height: 100%; color: #9aadc4; font: 14px system-ui, sans-serif; text-align: center; }
+      .error a { color: #9bceff; }
     </style>
-    <script>
-      window.RufflePlayer = window.RufflePlayer || {};
-      window.RufflePlayer.config = {
-        autoplay: 'on',
-        unmuteOverlay: 'hidden',
-        letterbox: 'on',
-        splashScreen: true,
-        contextMenu: 'rightClickOnly',
-        showSwfDownload: false,
-        warnOnUnsupportedContent: false,
-        allowScriptAccess: false,
-        openUrlMode: 'deny',
-        allowNetworking: 'internal',
-      };
-    </script>
-    <script src="ruffle/ruffle.js"></script>
   </head>
   <body>
     <div id="viewer"></div>
-    <script>
-      (function () {
-        var swf = new URLSearchParams(location.search).get('swf') || '';
-        var host = document.getElementById("viewer");
-        // Only plain file names from flash/files/ are allowed.
-        if (!/^[a-z0-9][a-z0-9._-]*\.swf$/i.test(swf)) {
-          host.className = 'error';
-          host.textContent = 'Not found.';
-          return;
-        }
-        var ruffle = window.RufflePlayer.newest();
-        var ruffleEl = ruffle.createPlayer();
-        host.appendChild(ruffleEl);
-        ruffleEl.load({ url: 'files/' + swf });
-      })();
-    </script>
+    <script src="viewer.js"></script>
   </body>
 </html>

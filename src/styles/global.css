@@ -4,7 +4,7 @@
   DM Sans / Space Grotesk). Layout tuned to be minimal and dense.
   Design notes: "Style Guide" in the Obsidian vault.
 */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+/* Fonts are self-hosted (imported in Layout.astro), so no request goes to Google. */
 
 :root {
   --bg: #080d16;
@@ -15,8 +15,8 @@
   --blue: #9bceff;
   --blue2: #d2e8ff;
   --text: #edf4ff;
-  --font-body: "DM Sans", system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", system-ui, sans-serif;
   --pad: clamp(12px, 2.6vw, 40px);   /* page side padding */
   --bar-h: 56px;                     /* header height */
   --tile: 112px;                     /* minimum tile size on the shelf */
@@ -105,7 +105,7 @@ button { cursor: pointer; }
 .search-box:focus-within { border-color: #46668a; }
 .search-box > span { font-size: 18px; line-height: 1; }
 .search-box input { width: 100%; min-width: 0; color: #e8f2ff; background: none; border: 0; outline: none; font-size: 13px; }
-.search-box input::placeholder { color: #64758a; }
+.search-box input::placeholder { color: #7a8ca2; }
 .search-box kbd { padding: 2px 6px; color: #75879d; border: 1px solid #29394d; border-radius: 5px; font-size: 10px; }
 .shelf-bar__random { height: 38px; }
 .category-chips { display: flex; gap: 6px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
@@ -176,7 +176,7 @@ button { cursor: pointer; }
 
 /* ---------- Ads ---------- */
 .ad-slot { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px; min-width: 0; color: #73869e; }
-.ad-label { margin: 0; color: #5f7189; font-size: 8.5px; font-weight: 700; line-height: 1.2; letter-spacing: .14em; }
+.ad-label { margin: 0; color: #74869c; font-size: 8.5px; font-weight: 700; line-height: 1.2; letter-spacing: .14em; }
 .ad-slot__unit { position: relative; display: block; flex: none; max-width: 100%; overflow: hidden; }
 .ad-banner { width: 100%; margin: 16px auto; }
 /* Banner inside the tile grid: one tile-row tall, wide enough for 728px. */
@@ -188,7 +188,7 @@ button { cursor: pointer; }
 /* Dev-only placeholders (npm run dev), so ad positions are visible locally. */
 .ad-slot--preview .ad-slot__unit, .ad-slot--preview .native-ad__host { display: grid; place-items: center; }
 .ad-slot--preview .ad-slot__unit { width: min(728px, 100%); height: 90px; }
-.ad-preview { display: grid; place-items: center; width: 100%; height: 100%; min-height: 50px; color: #5d708a; border: 1px dashed #2b3c51; border-radius: 6px; font-size: 11px; }
+.ad-preview { display: grid; place-items: center; width: 100%; height: 100%; min-height: 50px; color: #74869c; border: 1px dashed #2b3c51; border-radius: 6px; font-size: 11px; }
 
 /* ---------- Light theme (original's trick: invert + hue-rotate) ---------- */
 :root[data-theme="light"],
@@ -234,3 +234,6 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .tile, .tile__overlay { transition: none; }
 }
+
+/* Shown instead of the page when another website frames StudyShelf. */
+.framed-notice { display: grid; place-items: center; min-height: 100vh; color: var(--blue); font: 600 16px var(--font-body); text-decoration: underline; }
