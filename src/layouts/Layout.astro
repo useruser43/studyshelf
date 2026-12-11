@@ -8,13 +8,15 @@ import { url } from '../lib/url';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'home' | '';
+  active?: 'home' | 'about' | '';
   /** Picture for link previews (site path, e.g. /thumbs/x.jpg). */
   image?: string;
   /** Keep this page out of search results. */
   noindex?: boolean;
+  /** 'site': the light public look. 'dark': the dark look (Break Room pages). */
+  look?: 'site' | 'dark';
 }
-const { title, description = site.description, active = '', image, noindex = false } = Astro.props;
+const { title, description = site.description, active = '', image, noindex = false, look = 'site' } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
@@ -23,7 +25,7 @@ const ogImage = image ? new URL(url(image), Astro.site).href : undefined;
 const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-look={look}>
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content={csp} />
@@ -44,7 +46,8 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
     <meta name="twitter:card" content="summary" />
     <title>{pageTitle}</title>
     <script is:inline>
-      try { if (localStorage.getItem('studyledge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+      // The light/dark switch only exists on dark-look pages.
+      try { if (document.documentElement.dataset.look === 'dark' && localStorage.getItem('studyledge-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
       // Another website showing StudyLedge inside its own frame (clickjacking or
       // ad fraud): show only a link to the real site instead of the page.
       (function () {
@@ -68,8 +71,19 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
           <span>{site.name}</span>
         </a>
         <nav aria-label="Main navigation">
-          <a class={active === 'home' ? 'active' : ''} href={url('/')}>Study</a>
-          <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" data-theme-toggle>◐</button>
+          {look === 'site' ? (
+            <>
+              <a href={url('/#links')}>Study sites</a>
+              <a href={url('/#tips')}>Search tips</a>
+              <a class={active === 'about' ? 'active' : ''} href={url('/about/')}>About</a>
+              <a class="nav-cta" href={url('/#homepage')}>Set as homepage</a>
+            </>
+          ) : (
+            <>
+              <a href={url('/')}>Study</a>
+              <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" data-theme-toggle>◐</button>
+            </>
+          )}
         </nav>
       </header>
 

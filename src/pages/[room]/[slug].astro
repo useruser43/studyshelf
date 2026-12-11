@@ -16,7 +16,7 @@ const { game } = Astro.props as { game: Game };
 const embedUrl = url(game.embed);
 const isExternal = /^https?:\/\//.test(game.embed);
 ---
-<Layout noindex>
+<Layout noindex look="dark">
   <div class="viewer-bar">
     <a class="back-link" href={url(`/${room}/`)}>← Break Room</a>
     <h1>{game.name}</h1>

@@ -3,55 +3,100 @@
 // Google) and the study links grouped by subject.
 import Layout from '../layouts/Layout.astro';
 import AdBanner from '../components/AdBanner.astro';
-import { site } from '../data/site';
 import { linkGroups, iconFor } from '../data/links';
 import { roomCheck } from '../data/room';
 import { url } from '../lib/url';
 
 const base = url('/');
+const total = linkGroups.reduce((n, g) => n + g.links.length, 0);
 ---
 <Layout active="home">
-  <section class="home-hero">
-    <h1>{site.name}<span class="accent-dot">.</span></h1>
-    <p class="home-hero__copy">{site.tagline}</p>
-  </section>
+  <div class="home">
+    <section class="band band--hero" id="top">
+      <div class="band__inner">
+        <div class="hero__main">
+        <h1>Every study site you need, <br />one search away.</h1>
+        <p class="hero__lede">Search the web, or jump straight to {total} hand-picked free tools for math, writing, science and research.</p>
+        <form class="hero-search" role="search" data-home-search>
+          <label class="hero-search__box">
+            <span class="sr-only">Search</span>
+            <input type="search" name="q" placeholder="Search the web or the list" autocomplete="off" autofocus data-q />
+          </label>
+          <button class="hero-search__go" type="submit">Search</button>
+        </form>
+        </div>
+        <ul class="hero__icons" aria-hidden="true">
+          {linkGroups.flatMap((g) => g.links).map((link) => (
+            <li><img src={url(iconFor(link))} alt="" width="30" height="30" /></li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-  <form class="home-search" role="search" data-home-search>
-    <label class="search-box search-box--big">
-      <span aria-hidden="true">⌕</span>
-      <input type="search" name="q" placeholder="Search the web or the study links..." aria-label="Search" autocomplete="off" autofocus data-q />
-      <kbd>Enter</kbd>
-    </label>
-  </form>
+    <section class="facts" aria-label="At a glance">
+      <div class="band__inner facts__row">
+        <p><strong>{total}</strong> hand-picked study sites</p>
+        <p><strong>Free</strong> with no account needed</p>
+        <p><strong>{linkGroups.length}</strong> subjects, one page</p>
+        <p><strong>Keyboard</strong> friendly from start to finish</p>
+      </div>
+    </section>
 
-  <div class="link-groups" data-links>
-    {linkGroups.map((group) => (
-      <section class="link-group" data-group>
-        <h2>{group.title}</h2>
-        <div class="link-list">
-          {group.links.map((link) => (
-            <a
-              class="study-link"
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-text={`${link.name} ${link.description} ${group.title}`.toLowerCase()}
-            >
-              <img class="study-link__icon" src={url(iconFor(link))} alt="" width="20" height="20" loading="lazy" />
-              <span class="study-link__text">
-                <strong>{link.name}</strong>
-                <small>{link.description}</small>
-              </span>
-            </a>
+    <section class="band band--grey" id="links">
+      <div class="band__inner">
+        <h2 class="band__title">Hand-picked <em>study sites</em></h2>
+        <p class="band__lede">Every link opens in a new tab, so this page stays right where you left it.</p>
+        <div class="link-groups" data-links>
+          {linkGroups.map((group) => (
+            <section class="link-group" data-group>
+              <h3>{group.title}</h3>
+              <div class="link-list">
+                {group.links.map((link) => (
+                  <a
+                    class="study-link"
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-text={`${link.name} ${link.description} ${group.title}`.toLowerCase()}
+                  >
+                    <img class="study-link__icon" src={url(iconFor(link))} alt="" width="20" height="20" loading="lazy" />
+                    <span class="study-link__text">
+                      <strong>{link.name}</strong>
+                      <small>{link.description}</small>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
-      </section>
-    ))}
+        <p class="empty-note" data-nolinks hidden>No study sites match. Press Enter to search the web.</p>
+      </div>
+    </section>
+
+    <section class="band" id="tips">
+      <div class="band__inner">
+        <h2 class="band__title">Search <em>faster</em></h2>
+        <ol class="tips">
+          <li><strong>Type to narrow the list.</strong> The study sites filter as you type: try <q>graph</q> or <q>cite</q>.</li>
+          <li><strong>Press the down arrow</strong> to move from the search box into the matching sites, then Enter to open one.</li>
+          <li><strong>Press Enter in the search box</strong> to search the whole web on Google instead.</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="band__inner home-ad"><AdBanner /></div>
+
+    <section class="band" id="homepage">
+      <div class="band__inner">
+        <div class="cta">
+          <h2>Make StudyLedge your homepage</h2>
+          <p>In Chrome: <b>Settings → On startup → Open a specific page</b>, then add <b>studyledge.com</b>.<br />In Edge and Firefox it's under <b>Settings → Home</b>.</p>
+          <a class="cta__button" href="#top">Back to search</a>
+        </div>
+      </div>
+    </section>
   </div>
-
-  <p class="empty-state" data-nolinks hidden>No study links match. Press Enter to search the web.</p>
-
-  <AdBanner />
 </Layout>
 
 <script is:inline define:vars={{ check: roomCheck, base }}>
