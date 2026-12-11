@@ -20,9 +20,10 @@ const dev = import.meta.env.DEV;
   </div>
 </section>
 
-<script is:inline define:vars={{ ads: { enabledHosts: ads.enabledHosts, native: ads.native } }}>
+<script is:inline define:vars={{ ads: { enabledHosts: ads.enabledHosts, skipTimeZones: ads.skipTimeZones, native: ads.native } }}>
   (function () {
     if (!ads.enabledHosts.includes(location.hostname)) return;
+    try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (ads.skipTimeZones.some((z) => tz.startsWith(z))) return; } catch {}
     const slot = document.querySelector('[data-native-ad]');
     if (!slot) return;
     slot.hidden = false;

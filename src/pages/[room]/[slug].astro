@@ -69,6 +69,10 @@ const sandbox = game.embed.startsWith('/apps/')
     const frame = document.querySelector('[data-frame]');
     const wrap = document.querySelector('[data-frame-wrap]');
     document.querySelector('[data-reload]')?.addEventListener('click', () => { frame.src = frame.src; });
+    // The quick-switch key also works while the title has the keyboard.
+    const hook = () => { try { if (window.__slQuickSwitch) frame.contentWindow.addEventListener('keydown', window.__slQuickSwitch, true); } catch {} };
+    frame.addEventListener('load', hook);
+    hook();
     // iPhones can't make a frame fullscreen: there the button opens the
     // viewer on its own in a new tab instead (fills the whole screen).
     const fsBtn = document.querySelector('[data-fullscreen]');

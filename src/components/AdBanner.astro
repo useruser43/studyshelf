@@ -18,9 +18,10 @@ const dev = import.meta.env.DEV;
   <div class="ad-slot__unit">{dev && <span class="ad-preview">Ad space (728×90 / 320×50)</span>}</div>
 </section>
 
-<script is:inline define:vars={{ ads: { enabledHosts: ads.enabledHosts, banner320: ads.banner320, banner728: ads.banner728 } }}>
+<script is:inline define:vars={{ ads: { enabledHosts: ads.enabledHosts, skipTimeZones: ads.skipTimeZones, banner320: ads.banner320, banner728: ads.banner728 } }}>
   (function () {
     if (!ads.enabledHosts.includes(location.hostname)) return;
+    try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (ads.skipTimeZones.some((z) => tz.startsWith(z))) return; } catch {}
     // Banners share one global (window.atOptions), so load them one at a time.
     window.__ssAdQueue = window.__ssAdQueue || Promise.resolve();
     document.querySelectorAll('[data-ad-banner]:not([data-ad-loaded])').forEach((slot) => {

@@ -80,7 +80,7 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
             </>
           ) : (
             <>
-              <a href={url('/')}>Study</a>
+              <a href={url('/')} title="Shortcut: the ` key">Study</a>
               <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>Light mode</button>
             </>
           )}
@@ -123,10 +123,29 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
       })();
     </script>
 
+    {/* Quick switch: on Break Room pages the ` key (left of 1) jumps to the study page, replacing this page in history. */}
+    {look === 'dark' && (
+      <script is:inline define:vars={{ home: url('/') }}>
+        (function () {
+          const go = (e) => {
+            if (e.code !== 'Backquote' || e.ctrlKey || e.metaKey || e.altKey) return;
+            const t = e.target;
+            if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'search'))) return;
+            e.preventDefault();
+            location.replace(home);
+          };
+          addEventListener('keydown', go, true);
+          window.__slQuickSwitch = go;
+        })();
+      </script>
+    )}
+
     {/* Adsterra Social Bar: dark-look (Break Room) pages only, and only on the real domain. */}
     {look === 'dark' && (
-      <script is:inline define:vars={{ hosts: ads.enabledHosts, src: ads.socialBar }}>
-        if (hosts.includes(location.hostname)) {
+      <script is:inline define:vars={{ hosts: ads.enabledHosts, skip: ads.skipTimeZones, src: ads.socialBar }}>
+        let tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+        if (hosts.includes(location.hostname) && !skip.some((z) => tz.startsWith(z))) {
           const s = document.createElement('script');
           s.setAttribute('data-cfasync', 'false');
           s.src = src;

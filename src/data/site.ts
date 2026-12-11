@@ -8,23 +8,26 @@ export const site = {
   supportEmail: 'support@studyledge.com',
 };
 
-// Adsterra units. Native + Social Bar: studyledge.com units (2026-12-10).
-// Banners: still the old site's units until new studyledge.com banner codes are added.
+// Adsterra units, all for studyledge.com (native + Social Bar 2026-12-10, banners 2026-12-11).
 // Ads only load on these hostnames, so local dev and preview URLs never show ads
 // (prevents accidental invalid traffic on your Adsterra account).
 export const ads = {
   enabledHosts: ['studyledge.com', 'www.studyledge.com'],
+  // No ads for visitors whose device clock is set to a European time zone:
+  // EU/UK law would need a cookie-consent banner for them, and nearly all
+  // visitors are in the US. Remove the entry to show ads there too.
+  skipTimeZones: ['Europe/'],
   banner728: {
-    key: 'fc1ad9486d646132115aab08842b39f1',
+    key: 'be0c5558d7aaa6cddaf782f99deafee8',
     width: 728,
     height: 90,
-    src: 'https://bauval.org/22/fc1ad9486d646132115aab08842b39f1',
+    src: 'https://bauval.org/22/be0c5558d7aaa6cddaf782f99deafee8',
   },
   banner320: {
-    key: '78207749b234fdb5b06ac5e8a26d59fa',
+    key: '2051b7d3b4bfd96d6d664dbb4a68ec38',
     width: 320,
     height: 50,
-    src: 'https://bauval.org/22/78207749b234fdb5b06ac5e8a26d59fa',
+    src: 'https://bauval.org/22/2051b7d3b4bfd96d6d664dbb4a68ec38',
   },
   native: {
     src: 'https://bauval.org/21/3c343823404d9e83a87c7c149d72b8b4',
