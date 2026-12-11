@@ -8,7 +8,8 @@ export const site = {
   supportEmail: 'support@studyledge.com',
 };
 
-// Adsterra units (copied from the original site).
+// Adsterra units. Native + Social Bar: studyledge.com units (2026-12-10).
+// Banners: still the old site's units until new studyledge.com banner codes are added.
 // Ads only load on these hostnames, so local dev and preview URLs never show ads
 // (prevents accidental invalid traffic on your Adsterra account).
 export const ads = {
@@ -26,8 +27,8 @@ export const ads = {
     src: 'https://bauval.org/22/78207749b234fdb5b06ac5e8a26d59fa',
   },
   native: {
-    src: 'https://bauval.org/21/805d202094bf0f090893bd2cdb9fb26c',
-    container: 'container-805d202094bf0f090893bd2cdb9fb26c',
+    src: 'https://bauval.org/21/3c343823404d9e83a87c7c149d72b8b4',
+    container: 'container-3c343823404d9e83a87c7c149d72b8b4',
   },
-  socialBar: 'https://bauval.org/14/17f4f5ec106bb922cec5d05423d1f336',
+  socialBar: 'https://bauval.org/14/5d21f979ca00dc3efa61e544b885bf26',
 };
