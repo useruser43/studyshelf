@@ -1,0 +1,80 @@
+// Safety gate before any push (used by the weekly briefing task, and handy by hand).
+//   node scripts/check-release.mjs            build, then check
+//   node scripts/check-release.mjs --no-build check the existing dist/
+// Exits 0 when everything passes, 1 otherwise.
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const dist = path.join(root, 'dist');
+const room = fs.readFileSync(path.join(root, 'src/data/room.ts'), 'utf8').match(/room = '([0-9a-f]+)'/)[1];
+const problems = [];
+const MAX = 25 * 1024 * 1024;
+const BANNED = /\b(game|games|gaming|gamer|play|plays|played|playing|player|players)\b/i;
+
+function walk(dir, out = []) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walk(p, out); else out.push(p);
+  }
+  return out;
+}
+const rel = (p) => path.relative(dist, p);
+const visibleText = (html) => html
+  .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&[a-z#0-9]+;/gi, ' ');
+
+// 1. Build.
+if (!process.argv.includes('--no-build')) {
+  try { execSync('npm run build', { cwd: root, stdio: 'pipe' }); }
+  catch (e) { problems.push('build failed: ' + String(e.stdout || e.message).split('\n').slice(-5).join(' ')); }
+}
+
+if (fs.existsSync(dist)) {
+  const files = walk(dist);
+  const textual = files.filter((f) => /\.(html|xml|txt|js|css|json)$/i.test(f));
+  // Our own pages: everything except the imported titles and the Flash files.
+  const ours = textual.filter((f) => !/^(apps|flash)\//.test(rel(f)));
+  const isRoom = (f) => rel(f).startsWith(room + '/');
+
+  // 2. Leak check: nothing outside the room may reveal it or call the API.
+  for (const f of ours.filter((f) => !isRoom(f))) {
+    const t = fs.readFileSync(f, 'utf8');
+    if (t.includes(room)) problems.push(`leak: room address in ${rel(f)}`);
+    if (/Break Room/i.test(t)) problems.push(`leak: "Break Room" in ${rel(f)}`);
+    if (t.includes('/break/')) problems.push(`leak: /break/ in ${rel(f)}`);
+    if (f.endsWith('.html') && t.includes('/api/')) problems.push(`leak: /api/ on public page ${rel(f)}`);
+  }
+
+  // 3. Wording: visible text of our pages, plus every title name, slug and description.
+  for (const f of ours.filter((f) => f.endsWith('.html'))) {
+    const m = visibleText(fs.readFileSync(f, 'utf8')).match(BANNED);
+    if (m) problems.push(`wording: "${m[0]}" on ${rel(f)}`);
+  }
+  for (const dir of fs.readdirSync(path.join(dist, room), { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    if (BANNED.test(dir.name.replace(/-/g, ' '))) problems.push(`wording: slug ${dir.name}`);
+  }
+} else {
+  problems.push('no dist/ folder');
+}
+for (const f of ['src/data/flash-games.ts', 'src/data/html-titles.ts']) {
+  for (const line of fs.readFileSync(path.join(root, f), 'utf8').split('\n')) {
+    const row = line.match(/^\s*\[\s*(['"])(.*?)\1\s*,\s*(['"])(.*?)\3\s*,\s*(['"])(.*?)\5\s*,\s*(['"])(.*?)\7/);
+    if (row && BANNED.test(`${row[2].replace(/-/g, ' ')} ${row[4]} ${row[8]}`)) problems.push(`wording: ${f} row ${row[2]}`);
+  }
+}
+
+// 4. Cloudflare's 25 MiB per-file limit.
+for (const f of walk(path.join(root, 'public'))) {
+  if (fs.statSync(f).size > MAX) problems.push(`too big (>25 MiB): ${path.relative(root, f)}`);
+}
+
+if (problems.length) {
+  console.log(`check-release: FAILED (${problems.length})`);
+  for (const p of problems.slice(0, 50)) console.log(' - ' + p);
+  process.exit(1);
+}
+console.log('check-release: all checks passed (build, leak, wording, file sizes)');
