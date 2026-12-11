@@ -46,8 +46,16 @@ const sandbox = game.embed.startsWith('/apps/')
 
   <section class="viewer-info">
     <div class="viewer-info__copy">
-      <p class="viewer-info__desc">{game.description} <span class="viewer-info__cat">{game.category}</span></p>
+      <p class="viewer-info__desc">{game.description} <span class="viewer-info__cat">{game.category}</span><span class="viewer-info__opens" data-opens hidden></span></p>
       {game.controls && <p class="viewer-info__controls"><strong>Controls:</strong> {game.controls}</p>}
+      <div class="report" data-report-box hidden>
+        <button class="report__toggle" type="button" data-report>Report broken</button>
+        <form class="report__form" data-report-form hidden>
+          <textarea data-report-note maxlength="200" rows="2" placeholder="What went wrong? (optional)" aria-label="What went wrong? (optional)"></textarea>
+          <button class="secondary-button" type="submit" data-report-send>Send</button>
+        </form>
+        <p class="report__status" data-report-status aria-live="polite"></p>
+      </div>
       {isExternal && <p class="fine-print">Provided by an external site. StudyLedge does not own third-party content.</p>}
     </div>
   </section>
@@ -70,6 +78,53 @@ const sandbox = game.embed.startsWith('/apps/')
         try { await enter.call(wrap); return; } catch {}
       }
       window.open(frame.src, '_blank', 'noopener');
+    });
+  })();
+</script>
+
+<script is:inline define:vars={{ slug: game.slug }}>
+  // Stats: count this open, show the total, and offer "Report broken".
+  // Everything stays hidden when the stats API isn't there (local dev, previews).
+  (async function () {
+    const post = (path, body) => fetch(path, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    try { await post('/api/o', { s: slug }); } catch {}
+    let data;
+    try {
+      const res = await fetch('/api/t');
+      if (!res.ok || !(res.headers.get('Content-Type') || '').includes('json')) return;
+      data = await res.json();
+    } catch { return; }
+
+    const n = (data.total && data.total[slug]) || 0;
+    const opens = document.querySelector('[data-opens]');
+    if (n > 0) { opens.textContent = n.toLocaleString() + (n === 1 ? ' open' : ' opens'); opens.hidden = false; }
+
+    const box = document.querySelector('[data-report-box]');
+    const btn = document.querySelector('[data-report]');
+    const form = document.querySelector('[data-report-form]');
+    const note = document.querySelector('[data-report-note]');
+    const status = document.querySelector('[data-report-status]');
+    const key = 'sl-rep-' + slug;
+    const today = new Date().toISOString().slice(0, 10);
+    const reported = () => { btn.textContent = 'Reported'; btn.disabled = true; form.hidden = true; };
+    try { if (localStorage.getItem(key) === today) reported(); } catch {}
+    box.hidden = false;
+
+    btn.addEventListener('click', () => { form.hidden = !form.hidden; if (!form.hidden) note.focus(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const send = form.querySelector('[data-report-send]');
+      send.disabled = true;
+      try {
+        const res = await post('/api/r', { s: slug, n: note.value.trim() });
+        if (!res.ok) throw new Error(String(res.status));
+        try { localStorage.setItem(key, today); } catch {}
+        reported();
+        status.textContent = "Thanks, we'll take a look.";
+      } catch {
+        status.textContent = "Couldn't send. Try again later.";
+        send.disabled = false;
+      }
     });
   })();
 </script>

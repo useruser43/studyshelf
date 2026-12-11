@@ -20,6 +20,7 @@ const isNew =
   href={url(`/${room}/${game.slug}/`)}
   style={`--tile-color:${game.color ?? '#17263a'}`}
   title={game.description}
+  data-slug={game.slug}
   data-name={game.name.toLowerCase()}
   data-category={game.category}
   data-description={game.description.toLowerCase()}

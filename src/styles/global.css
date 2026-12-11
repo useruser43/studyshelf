@@ -383,3 +383,16 @@ button { cursor: pointer; }
 [data-look="dark"] .viewer-info__cat { margin-left: 6px; color: var(--muted); }
 [data-look="dark"] .viewer-info__controls { color: var(--muted); font-size: 13px; }
 [data-look="dark"] .viewer-info__controls strong { color: var(--text); font-weight: 500; }
+
+/* Break Room stats: opens count and "Report broken". */
+[data-look="dark"] .viewer-info__opens { margin-left: 6px; color: var(--muted); }
+[data-look="dark"] .viewer-info__opens::before { content: "· "; }
+.report { margin-top: 10px; }
+.report__toggle { padding: 0; color: var(--muted); background: none; border: 0; font: 500 13px var(--font-body); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.report__toggle:hover:not(:disabled) { color: var(--text); }
+.report__toggle:disabled { text-decoration: none; cursor: default; }
+.report__form { display: flex; gap: 8px; align-items: flex-start; max-width: 520px; margin-top: 8px; }
+.report__form textarea { flex: 1; min-height: 38px; padding: 8px 10px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font: 400 13px var(--font-body); resize: vertical; }
+.report__form textarea:focus { outline: none; border-color: #4a5563; }
+.report__status { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+.report__status:empty { display: none; }
