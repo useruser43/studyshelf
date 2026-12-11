@@ -40,7 +40,7 @@ const isExternal = /^https?:\/\//.test(game.embed);
 
   <section class="viewer-info">
     <div class="viewer-info__art" style={`--tile-color:${game.color ?? '#17263a'}`}>
-      {game.image ? <img src={url(game.image)} alt="" width="320" height="320" /> : <span aria-hidden="true">{game.emoji ?? '📚'}</span>}
+      {game.image ? <img src={url(game.image)} alt="" width="480" height="300" /> : <span aria-hidden="true">{game.emoji ?? '📚'}</span>}
     </div>
     <div class="viewer-info__copy">
       <p class="eyebrow">{game.category.toUpperCase()}</p>

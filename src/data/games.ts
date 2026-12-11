@@ -7,8 +7,8 @@
 //      and set  embed: '/apps/<slug>/'
 //   3. External: set  embed  to the full URL of an embeddable page.
 //
-// Card images go in public/thumbs/<slug>.jpg (4:3 works well). If the image
-// is missing, the card shows `emoji` on a `color` gradient instead.
+// Card pictures go in public/shots/<slug>.jpg (480x300, made by scripts/make-shot.py).
+// If there is none, the card shows `emoji` on a `color` gradient instead.
 
 export interface Game {
   slug: string;          // url-safe id, e.g. 'block-drop'
@@ -46,7 +46,6 @@ export const favorites = [
   'the-fancy-pants-adventure-2',
   'duck-life-4',
   'learn-to-fly-3',
-  'kingdom-rush',
   'riddle-school',
   'worlds-hardest',
   'papas-pizzeria',

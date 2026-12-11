@@ -4,7 +4,7 @@
 import Layout from '../layouts/Layout.astro';
 import AdBanner from '../components/AdBanner.astro';
 import { site } from '../data/site';
-import { linkGroups } from '../data/links';
+import { linkGroups, iconFor } from '../data/links';
 import { roomCheck } from '../data/room';
 import { url } from '../lib/url';
 
@@ -37,7 +37,7 @@ const base = url('/');
               rel="noopener noreferrer"
               data-text={`${link.name} ${link.description} ${group.title}`.toLowerCase()}
             >
-              <span class="study-link__emoji" aria-hidden="true">{link.emoji}</span>
+              <img class="study-link__icon" src={url(iconFor(link))} alt="" width="20" height="20" loading="lazy" />
               <span class="study-link__text">
                 <strong>{link.name}</strong>
                 <small>{link.description}</small>

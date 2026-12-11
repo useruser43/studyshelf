@@ -76,7 +76,6 @@ const rows: Row[] = [
   ['interactive-buddy', 'Interactive Buddy', 'Casual', 'Poke, pet, and test tons of items on your little buddy.'],
   ['jelly-go', 'Jelly Go', 'Strategy', 'Send jelly troops to capture enemy bases.'],
   ['johnny-upgrade', 'Johnny Upgrade', 'Platformer', 'A platformer where you unlock your own abilities as you go.'],
-  ['kingdom-rush', 'Kingdom Rush', 'Strategy', 'Classic fantasy tower defense with heroes and upgradeable towers.'],
   ['learn-to-fly', 'Learn to Fly', 'Simulation', 'Help a penguin fly by upgrading ramps, gliders, and rockets.'],
   ['learn-2-fly', 'Learn to Fly 2', 'Simulation', 'The penguin tries again with better gear and bigger goals.'],
   ['learn-to-fly-3', 'Learn to Fly 3', 'Simulation', 'Build your own rocket and send the penguin to space.'],
@@ -137,7 +136,7 @@ const rows: Row[] = [
   ['sugar-sugar', 'Sugar Sugar', 'Puzzle', 'Draw lines to guide falling sugar into the cups.'],
   ['sugar-sugar-2', 'Sugar Sugar 2', 'Puzzle', 'More sugar-pouring puzzles.'],
   ['sugar-sugar-3', 'Sugar Sugar 3', 'Puzzle', 'The third box of sugar-pouring puzzles.'],
-  ['warfare-1776', 'Warfare 1776', 'Strategy', 'Command Revolutionary War troops across the battlefield.'],
+  ['summon-the-hero', 'Summon the Hero', 'Strategy', 'Summon a party of heroes and send them into battle.'],
   ['super-mario-63', 'Super Mario 63', 'Platformer', 'Fan-made Mario adventure with the FLUDD water pack.'],
   ['super-mario-flash-2', 'Super Mario Flash 2', 'Platformer', 'Fan-made Mario platforming in Flash.'],
   ['super-mario-flash-4', 'Super Mario Flash 4', 'Platformer', 'More fan-made Mario platforming.'],
@@ -146,7 +145,6 @@ const rows: Row[] = [
   ['tetris', 'Tetris', 'Puzzle', 'Stack falling blocks and clear lines.'],
   ['the-fancy-pants-adventure-1', 'Fancy Pants', 'Platformer', 'Slide, wall-jump, and run as stylish stick figure Fancy Pants Man.'],
   ['the-fancy-pants-adventure-2', 'Fancy Pants 2', 'Platformer', 'Fancy Pants Man runs and jumps through new worlds.'],
-  ['the-fancy-pants-adventure-3', 'Fancy Pants 3', 'Platformer', 'The biggest Fancy Pants adventure.'],
   ['the-impossible-quiz', 'The Impossible Quiz', 'Puzzle', 'Trick questions that make no sense until they do.'],
   ['the-impossible-quiz-2', 'The Impossible Quiz 2', 'Puzzle', 'Even more impossible questions.'],
   ['the-last-stand', 'The Last Stand', 'Action', 'Hold your barricade against the zombie horde.'],
@@ -179,9 +177,12 @@ const palette = ['#3b6fb5', '#5a4fb0', '#2f8a83', '#b0603a', '#8a3f78', '#4c7d36
 const colorFor = (slug: string) =>
   palette[[...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % palette.length];
 
-// Card image: used automatically if public/thumbs/<slug>.jpg exists (checked at build time).
-// (Builds run from the project root, so the path is relative to that.)
-const hasThumb = (slug: string) => existsSync(join(process.cwd(), 'public', 'thumbs', `${slug}.jpg`));
+// Card picture, checked at build time (builds run from the project root):
+// public/shots/<slug>.jpg (the title in action) first, then the older logo card
+// in public/thumbs/, else the emoji tile.
+const has = (dir: string, slug: string) => existsSync(join(process.cwd(), 'public', dir, `${slug}.jpg`));
+const imageFor = (slug: string) =>
+  has('shots', slug) ? `/shots/${slug}.jpg` : has('thumbs', slug) ? `/thumbs/${slug}.jpg` : undefined;
 
 export const flashGames: Game[] = rows.map(([slug, name, category, description]) => ({
   slug,
@@ -189,7 +190,7 @@ export const flashGames: Game[] = rows.map(([slug, name, category, description])
   description,
   category,
   embed: `/flash/index.html?swf=${slug}.swf`,
-  image: hasThumb(slug) ? `/thumbs/${slug}.jpg` : undefined,
+  image: imageFor(slug),
   color: colorFor(slug),
   emoji: emojiFor[category],
   controls: 'Click inside first so it gets your keyboard. Most use the mouse, arrow keys, or WASD.',

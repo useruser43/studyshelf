@@ -1,0 +1,10 @@
+// Cloudflare Workers Builds settings: publish the static site in dist/ and
+// answer unknown addresses with the site's own 404 page.
+{
+  "name": "studyledge",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
