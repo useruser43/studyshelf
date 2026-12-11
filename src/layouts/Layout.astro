@@ -81,7 +81,7 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
           ) : (
             <>
               <a href={url('/')}>Study</a>
-              <button class="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false" data-theme-toggle>◐</button>
+              <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>Light mode</button>
             </>
           )}
         </nav>
@@ -112,10 +112,12 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
         const btn = document.querySelector('[data-theme-toggle]');
         if (!btn) return;
         btn.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+        btn.textContent = root.dataset.theme === 'light' ? 'Dark mode' : 'Light mode';
         btn.addEventListener('click', () => {
           const light = root.dataset.theme !== 'light';
           if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
           btn.setAttribute('aria-pressed', String(light));
+          btn.textContent = light ? 'Dark mode' : 'Light mode';
           try { localStorage.setItem('studyledge-theme', light ? 'light' : 'dark'); } catch {}
         });
       })();

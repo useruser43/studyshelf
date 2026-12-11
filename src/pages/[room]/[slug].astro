@@ -23,7 +23,7 @@ const isExternal = /^https?:\/\//.test(game.embed);
     <div class="viewer-bar__actions">
       <button class="secondary-button" type="button" data-reload>Reload</button>
       <button class="secondary-button" type="button" data-fullscreen>Fullscreen</button>
-      <a class="secondary-button" href={embedUrl} target="_blank" rel="noopener">New tab ↗</a>
+      <a class="secondary-button" href={embedUrl} target="_blank" rel="noopener">Open in new tab</a>
     </div>
   </div>
 
@@ -39,12 +39,8 @@ const isExternal = /^https?:\/\//.test(game.embed);
   </div>
 
   <section class="viewer-info">
-    <div class="viewer-info__art" style={`--tile-color:${game.color ?? '#17263a'}`}>
-      {game.image ? <img src={url(game.image)} alt="" width="480" height="300" /> : <span aria-hidden="true">{game.emoji ?? '📚'}</span>}
-    </div>
     <div class="viewer-info__copy">
-      <p class="eyebrow">{game.category.toUpperCase()}</p>
-      <p class="viewer-info__desc">{game.description}</p>
+      <p class="viewer-info__desc">{game.description} <span class="viewer-info__cat">{game.category}</span></p>
       {game.controls && <p class="viewer-info__controls"><strong>Controls:</strong> {game.controls}</p>}
       {isExternal && <p class="fine-print">Provided by an external site. StudyLedge does not own third-party content.</p>}
     </div>

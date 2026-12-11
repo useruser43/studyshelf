@@ -34,9 +34,7 @@ const AD_AFTER = 8;
   <header class="shelf-bar">
     <h1>Break Room</h1>
     <label class="search-box">
-      <span aria-hidden="true">⌕</span>
-      <input type="search" placeholder={`Search ${games.length} titles...`} aria-label="Search the shelf" data-search />
-      <kbd>/</kbd>
+      <input type="search" placeholder={`Search ${games.length} titles`} aria-label="Search the shelf" data-search />
     </label>
     <button class="secondary-button shelf-bar__random" type="button" data-random disabled={games.length === 0}>
       Surprise me
@@ -46,9 +44,9 @@ const AD_AFTER = 8;
   <NativeAd class="native-ad--top" />
 
   <div class="category-chips" role="group" aria-label="Filter by category">
-    <button class="chip active" type="button" data-category="">All <span>{games.length}</span></button>
+    <button class="chip active" type="button" data-category="">All</button>
     {usedCategories.map((c) => (
-      <button class="chip" type="button" data-category={c}>{c} <span>{counts.get(c)}</span></button>
+      <button class="chip" type="button" data-category={c}>{c}</button>
     ))}
   </div>
 
