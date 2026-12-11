@@ -1,6 +1,6 @@
 # Break Room stats, reports and weekly briefing: design
 
-Date: 2026-12-10. Status: draft for the owner's review.
+Date: 2026-12-10. Status: approved, built and live on 2026-12-10 (except the weekly task, which needs GitHub connected to the owner's Claude account).
 
 ## Intent
 
@@ -164,3 +164,12 @@ reports(id INTEGER PK, slug TEXT, day TEXT, visitor TEXT, note TEXT,
 1. Create the D1 database in the Cloudflare dashboard (or with `wrangler d1 create studyledge`) and put its id in `wrangler.jsonc`.
 2. Add the `STATS_KEY` secret to the Worker in the dashboard.
 3. Approve the weekly task when it is created, and allow it to push to the repo.
+
+## Changes made while building (2026-12-10)
+- **Admin key:** there's no `STATS_KEY` Cloudflare secret. `wrangler.jsonc` holds only `ADMIN_KEY_SHA256`, the hash of the key. The key lives in the weekly task and, on the owner's PC, in `~/.config/studyledge/admin-key`.
+- **Visitor hash salt:** a random value stored in D1 (the `meta` table), not derived from a secret.
+- **No migrations or deploy-command change:** wrangler provisions D1 automatically from `database_name` on deploy, and the Worker creates its tables on first use.
+- **Slug check:** done against the built shelf page through the `ASSETS` binding (`worker/index.ts`), so hidden or removed titles are rejected automatically.
+- **Tests:** `scripts/tests/api.mjs` (17 checks) and `scripts/tests/stats-ui.mjs` (with and without the API), run against `wrangler dev`, instead of vitest.
+- **Report button:** appears only once the API has answered, so it never shows up dead on previews.
+- **Weekly procedure:** `docs/weekly-briefing.md`. Safety gate: `scripts/check-release.mjs`.
