@@ -19,6 +19,6 @@
     { "binding": "DB", "database_name": "studyledge" }
   ],
   "triggers": { "crons": ["17 3 * * *"] },
-  "vars": { "ADMIN_KEY_SHA256": "" },
+  "vars": { "ADMIN_KEY_SHA256": "8e0b8f330d1d0c85f7c9e436947d71d0537360ec9b761789df40511646a5da21" },
   "observability": { "enabled": true }
 }
