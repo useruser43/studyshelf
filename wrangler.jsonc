@@ -1,10 +1,24 @@
-// Cloudflare Workers Builds settings: publish the static site in dist/ and
-// answer unknown addresses with the site's own 404 page.
+// Cloudflare Workers Builds settings.
+// - Static site: dist/ (unknown addresses get the site's own 404 page).
+// - worker/index.ts runs only for /api/* (stats: opens, reports, top titles).
+// - DB: the D1 database "studyledge". Wrangler creates it on the first deploy
+//   (automatic provisioning); the Worker creates its tables on first use.
+// - ADMIN_KEY_SHA256: SHA-256 of the admin key used by the weekly briefing.
+//   Only the hash is here; the key itself is never in the repo.
 {
   "name": "studyledge",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "studyledge" }
+  ],
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": { "ADMIN_KEY_SHA256": "" },
+  "observability": { "enabled": true }
 }

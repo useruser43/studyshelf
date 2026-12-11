@@ -1,0 +1,192 @@
+// Stats Worker: handles /api/* only (wrangler.jsonc run_worker_first); every
+// other request is a static file from dist/.
+//
+//   POST /api/o            {s}          count an open (once per visitor, title, hour)
+//   POST /api/r            {s, n?}      report a problem (once per visitor, title, day)
+//   GET  /api/t                         top this week + all-time totals
+//   GET  /api/x            (admin)      full stats for the weekly briefing
+//   POST /api/x/resolve    (admin) {s, action}   mark a title's open reports handled
+//
+// Only Break Room pages call these. Admin calls need "Authorization: Bearer <key>";
+// only the key's SHA-256 is stored here (ADMIN_KEY_SHA256 in wrangler.jsonc).
+import { room } from '../src/data/room';
+import { type Env, ensureSchema, salt, sha256, today, hourNumber, visitor } from './db';
+
+const SITE_ORIGINS = ['https://studyledge.com', 'https://www.studyledge.com'];
+const DEV_ORIGINS = ['http://localhost:8787', 'http://127.0.0.1:8787'];
+const MAX_BODY = 1024;
+const MAX_NOTE = 200;
+const BROKEN_REPORTERS = 3;
+const BROKEN_DAYS = 14;
+const TOP_N = 12;
+const KEEP_OPENS_DAYS = 60;
+
+const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', ...extra },
+  });
+const fail = (status: number, error: string) => json({ ok: false, error }, status);
+const daysAgo = (n: number) => today(new Date(Date.now() - n * 86_400_000));
+
+// The list of real titles, read from the shelf page itself, so hidden or
+// removed titles are never accepted. Cached for the life of the isolate.
+let slugCache: { at: number; set: Set<string> } | null = null;
+async function slugs(env: Env, base: string): Promise<Set<string>> {
+  if (slugCache && Date.now() - slugCache.at < 600_000) return slugCache.set;
+  const res = await env.ASSETS.fetch(new URL(`/${room}/`, base));
+  const html = res.ok ? await res.text() : '';
+  const set = new Set<string>();
+  for (const m of html.matchAll(new RegExp(`href="/${room}/([a-z0-9-]+)/"`, 'g'))) set.add(m[1]);
+  slugCache = { at: Date.now(), set };
+  return set;
+}
+
+async function readBody(req: Request): Promise<{ s?: unknown; n?: unknown; action?: unknown } | Response> {
+  if (!(req.headers.get('Content-Type') ?? '').toLowerCase().startsWith('application/json')) return fail(415, 'json only');
+  const text = await req.text();
+  if (text.length > MAX_BODY) return fail(413, 'too large');
+  try {
+    const body = JSON.parse(text);
+    return body && typeof body === 'object' ? body : fail(400, 'bad body');
+  } catch {
+    return fail(400, 'bad json');
+  }
+}
+
+async function isAdmin(req: Request, env: Env): Promise<boolean> {
+  const want = env.ADMIN_KEY_SHA256 ?? '';
+  const got = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+  return want.length === 64 && got.length > 0 && (await sha256(got)) === want;
+}
+
+async function top(db: D1Database) {
+  const week = await db
+    .prepare('SELECT slug, COUNT(*) AS n FROM opens WHERE day >= ? GROUP BY slug ORDER BY n DESC, slug LIMIT ?')
+    .bind(daysAgo(6), TOP_N)
+    .all<{ slug: string; n: number }>();
+  const totals = await db.prepare('SELECT slug, n FROM open_totals').all<{ slug: string; n: number }>();
+  return {
+    week: week.results.map((r) => [r.slug, r.n]),
+    total: Object.fromEntries(totals.results.map((r) => [r.slug, r.n])),
+  };
+}
+
+async function adminStats(db: D1Database, all: Set<string>) {
+  const count = async (from: string, to: string) =>
+    (await db.prepare('SELECT COUNT(*) AS n FROM opens WHERE day >= ? AND day <= ?').bind(from, to).first<number>('n')) ?? 0;
+  const week = await count(daysAgo(6), today());
+  const prevWeek = await count(daysAgo(13), daysAgo(7));
+  const total = (await db.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM open_totals').first<number>('n')) ?? 0;
+
+  const bySlug: Record<string, { week: number; total: number }> = {};
+  for (const r of (await db.prepare('SELECT slug, n FROM open_totals').all<{ slug: string; n: number }>()).results)
+    bySlug[r.slug] = { week: 0, total: r.n };
+  for (const r of (await db.prepare('SELECT slug, COUNT(*) AS n FROM opens WHERE day >= ? GROUP BY slug').bind(daysAgo(6)).all<{ slug: string; n: number }>()).results)
+    (bySlug[r.slug] ??= { week: 0, total: 0 }).week = r.n;
+
+  const rows = (await db
+    .prepare('SELECT slug, visitor, day, note, created FROM reports WHERE resolved IS NULL ORDER BY created')
+    .all<{ slug: string; visitor: string; day: string; note: string; created: string }>()).results;
+  const grouped = new Map<string, { slug: string; visitors: Set<string>; recent: Set<string>; notes: string[]; first: string; last: string }>();
+  for (const r of rows) {
+    const g = grouped.get(r.slug) ?? { slug: r.slug, visitors: new Set(), recent: new Set(), notes: [], first: r.created, last: r.created };
+    g.visitors.add(r.visitor);
+    if (r.day >= daysAgo(BROKEN_DAYS - 1)) g.recent.add(r.visitor);
+    if (r.note) g.notes.push(r.note);
+    g.last = r.created;
+    grouped.set(r.slug, g);
+  }
+  const reports = [...grouped.values()]
+    .map((g) => ({ slug: g.slug, reporters: g.visitors.size, recentReporters: g.recent.size, notes: g.notes, first: g.first, last: g.last }))
+    .sort((a, b) => b.reporters - a.reporters);
+  const broken = reports.filter((r) => r.recentReporters >= BROKEN_REPORTERS).map((r) => r.slug);
+
+  const opened30 = new Set((await db.prepare('SELECT DISTINCT slug FROM opens WHERE day >= ?').bind(daysAgo(29)).all<{ slug: string }>()).results.map((r) => r.slug));
+  const unopened30 = [...all].filter((s) => !opened30.has(s)).sort();
+
+  return { generated: new Date().toISOString(), opens: { week, prevWeek, total, bySlug }, reports, broken, unopened30 };
+}
+
+async function handle(req: Request, env: Env): Promise<Response> {
+  const url = new URL(req.url);
+  const route = `${req.method} ${url.pathname.replace(/\/+$/, '')}`;
+  const known = ['/api/o', '/api/r', '/api/t', '/api/x', '/api/x/resolve'];
+  if (!known.includes(url.pathname.replace(/\/+$/, ''))) return fail(404, 'not found');
+  if (!env.DB) return route === 'GET /api/t' ? json({ week: [], total: {} }) : fail(503, 'no database');
+  const db = env.DB;
+
+  switch (route) {
+    case 'GET /api/t': {
+      try {
+        await ensureSchema(db);
+        return json(await top(db), 200, { 'Cache-Control': 'public, max-age=60' });
+      } catch {
+        return json({ week: [], total: {} });
+      }
+    }
+    case 'POST /api/o':
+    case 'POST /api/r': {
+      const origin = req.headers.get('Origin') ?? '';
+      const allowed = SITE_ORIGINS.includes(origin) || (env.DEV === '1' && DEV_ORIGINS.includes(origin));
+      if (!allowed) return fail(403, 'origin');
+      const body = await readBody(req);
+      if (body instanceof Response) return body;
+      const slug = typeof body.s === 'string' ? body.s : '';
+      if (!(await slugs(env, req.url)).has(slug)) return fail(400, 'unknown title');
+      await ensureSchema(db);
+      const day = today();
+      const who = await visitor(req, await salt(db), day);
+      if (route === 'POST /api/o') {
+        const r = await db.prepare('INSERT OR IGNORE INTO opens (slug, visitor, hour, day) VALUES (?, ?, ?, ?)').bind(slug, who, hourNumber(), day).run();
+        if (r.meta.changes > 0)
+          await db.prepare('INSERT INTO open_totals (slug, n) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET n = n + 1').bind(slug).run();
+        return json({ ok: true });
+      }
+      const note = typeof body.n === 'string' ? body.n.trim().slice(0, MAX_NOTE) : '';
+      const r = await db
+        .prepare('INSERT OR IGNORE INTO reports (slug, visitor, day, note, created) VALUES (?, ?, ?, ?, ?)')
+        .bind(slug, who, day, note, new Date().toISOString())
+        .run();
+      return json(r.meta.changes > 0 ? { ok: true } : { ok: true, dup: true });
+    }
+    case 'GET /api/x': {
+      if (!(await isAdmin(req, env))) return fail(401, 'key');
+      await ensureSchema(db);
+      return json(await adminStats(db, await slugs(env, req.url)));
+    }
+    case 'POST /api/x/resolve': {
+      if (!(await isAdmin(req, env))) return fail(401, 'key');
+      const body = await readBody(req);
+      if (body instanceof Response) return body;
+      const slug = typeof body.s === 'string' ? body.s : '';
+      const action = typeof body.action === 'string' ? body.action : '';
+      if (!slug || !['fixed', 'hidden', 'dismissed'].includes(action)) return fail(400, 'need s and action');
+      await ensureSchema(db);
+      const r = await db
+        .prepare('UPDATE reports SET resolved = ?, resolution = ? WHERE slug = ? AND resolved IS NULL')
+        .bind(new Date().toISOString(), action, slug)
+        .run();
+      return json({ ok: true, resolved: r.meta.changes });
+    }
+    default:
+      return fail(405, 'method');
+  }
+}
+
+export default {
+  async fetch(req: Request, env: Env): Promise<Response> {
+    if (!new URL(req.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    try {
+      return await handle(req, env);
+    } catch {
+      return fail(500, 'error');
+    }
+  },
+  // Daily: drop per-visit rows older than 60 days (all-time totals are kept).
+  async scheduled(_event: ScheduledController, env: Env): Promise<void> {
+    if (!env.DB) return;
+    await ensureSchema(env.DB);
+    await env.DB.prepare('DELETE FROM opens WHERE day < ?').bind(daysAgo(KEEP_OPENS_DAYS)).run();
+  },
+} satisfies ExportedHandler<Env>;

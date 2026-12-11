@@ -1,0 +1,116 @@
+// API tests for the Break Room stats Worker (worker/index.ts).
+// Run against a local Worker with a fresh local database:
+//   rm -rf .wrangler/state && npm run build
+//   npx wrangler dev --local --port 8787 --var DEV:1 --var ADMIN_KEY_SHA256:$(printf testkey | sha256sum | cut -d' ' -f1) &
+//   node scripts/tests/api.mjs
+const B = process.env.API_BASE ?? 'http://localhost:8787';
+const ORIGIN = 'http://localhost:8787';
+const KEY = process.env.ADMIN_KEY ?? 'testkey';
+const SLUG = 'bloxorz';
+const SLUG2 = 'qwop';
+
+let failed = 0;
+const ok = (name, cond, info = '') => {
+  console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond ? '' : ' ' + info}`);
+  if (!cond) failed++;
+};
+const post = (path, body, { origin = ORIGIN, ua = 'test-ua-1', type = 'application/json', raw } = {}) =>
+  fetch(B + path, {
+    method: 'POST',
+    headers: { 'Content-Type': type, Origin: origin, 'User-Agent': ua },
+    body: raw ?? JSON.stringify(body),
+  });
+const admin = (path, init = {}, key = KEY) =>
+  fetch(B + path, { ...init, headers: { ...(init.headers ?? {}), Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' } });
+
+// t-empty: no data yet → empty week, 200.
+{
+  const r = await fetch(B + '/api/t');
+  const j = await r.json().catch(() => null);
+  ok('t-empty', r.status === 200 && Array.isArray(j?.week) && j.week.length === 0, `${r.status} ${JSON.stringify(j)}`);
+}
+// o-bad-origin
+{
+  const r = await post('/api/o', { s: SLUG }, { origin: 'https://evil.example' });
+  ok('o-bad-origin', r.status === 403, String(r.status));
+}
+// o-bad-slug
+{
+  const r = await post('/api/o', { s: 'nope' });
+  ok('o-bad-slug', r.status === 400, String(r.status));
+}
+// o-ok: two opens in the same hour from one visitor count once.
+{
+  const a = await post('/api/o', { s: SLUG });
+  const b = await post('/api/o', { s: SLUG });
+  const t = await (await fetch(B + '/api/t')).json();
+  ok('o-ok', a.status === 200 && b.status === 200 && t.total?.[SLUG] === 1 && t.week?.[0]?.[0] === SLUG, JSON.stringify(t));
+}
+// r-ok / r-dup: second report the same day from the same visitor is a duplicate.
+{
+  const a = await post('/api/r', { s: SLUG, n: 'black screen' });
+  const ja = await a.json();
+  const b = await post('/api/r', { s: SLUG, n: 'again' });
+  const jb = await b.json();
+  ok('r-ok', a.status === 200 && ja.ok === true && !ja.dup, JSON.stringify(ja));
+  ok('r-dup', b.status === 200 && jb.dup === true, JSON.stringify(jb));
+}
+// r-html: notes are stored as plain text, returned unchanged.
+{
+  await post('/api/r', { s: SLUG2, n: '<b>x</b>' }, { ua: 'html-ua' });
+  const x = await (await admin('/api/x')).json();
+  const rep = x.reports?.find((r) => r.slug === SLUG2);
+  ok('r-html', rep?.notes?.includes('<b>x</b>'), JSON.stringify(rep));
+}
+// r-long: notes are cut to 200 characters.
+{
+  await post('/api/r', { s: SLUG2, n: 'a'.repeat(300) }, { ua: 'long-ua' });
+  const x = await (await admin('/api/x')).json();
+  const rep = x.reports?.find((r) => r.slug === SLUG2);
+  ok('r-long', rep?.notes?.some((n) => n.length === 200) && !rep.notes.some((n) => n.length > 200), JSON.stringify(rep?.notes?.map((n) => n.length)));
+}
+// x-auth
+{
+  const none = await fetch(B + '/api/x');
+  const wrong = await admin('/api/x', {}, 'wrong');
+  ok('x-auth', none.status === 401 && wrong.status === 401, `${none.status} ${wrong.status}`);
+}
+// broken: 3 different reporters → listed as broken.
+{
+  await post('/api/r', { s: SLUG }, { ua: 'ua-2' });
+  await post('/api/r', { s: SLUG }, { ua: 'ua-3' });
+  const x = await (await admin('/api/x')).json();
+  const rep = x.reports?.find((r) => r.slug === SLUG);
+  ok('broken', x.broken?.includes(SLUG) && rep?.reporters === 3 && !x.broken.includes(SLUG2), JSON.stringify({ broken: x.broken, rep }));
+  ok('x-shape', typeof x.opens?.week === 'number' && typeof x.opens?.prevWeek === 'number' && x.opens?.bySlug?.[SLUG]?.total === 1 && Array.isArray(x.unopened30), JSON.stringify(x.opens));
+}
+// resolve: handled reports drop out.
+{
+  const r = await admin('/api/x/resolve', { method: 'POST', body: JSON.stringify({ s: SLUG, action: 'fixed' }) });
+  const j = await r.json();
+  const x = await (await admin('/api/x')).json();
+  ok('resolve', r.status === 200 && j.resolved === 3 && !x.reports.some((p) => p.slug === SLUG) && !x.broken.includes(SLUG), JSON.stringify(j));
+  const bad = await admin('/api/x/resolve', { method: 'POST', body: JSON.stringify({ s: SLUG, action: 'nuke' }) });
+  ok('resolve-bad-action', bad.status === 400, String(bad.status));
+}
+// big-body, non-json
+{
+  const big = await post('/api/r', null, { raw: JSON.stringify({ s: SLUG, n: 'x'.repeat(2048) }) });
+  ok('big-body', big.status === 413, String(big.status));
+  const nj = await post('/api/o', null, { type: 'text/plain', raw: `{"s":"${SLUG}"}` });
+  ok('non-json', nj.status === 415, String(nj.status));
+}
+// Unknown API path and wrong method.
+{
+  const r = await fetch(B + '/api/zzz');
+  const m = await fetch(B + '/api/o');
+  ok('unknown-404', r.status === 404 && m.status === 405, `${r.status} ${m.status}`);
+}
+// Static site still served by assets.
+{
+  const r = await fetch(B + '/');
+  ok('static-home', r.status === 200 && (await r.text()).includes('StudyLedge'), String(r.status));
+}
+
+console.log(failed ? `\n${failed} failed` : '\nall passed');
+process.exit(failed ? 1 : 0);
