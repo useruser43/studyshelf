@@ -20,7 +20,7 @@ const dev = import.meta.env.DEV;
   </div>
 </section>
 
-<script is:inline define:vars={{ ads }}>
+<script is:inline define:vars={{ ads: { enabledHosts: ads.enabledHosts, native: ads.native } }}>
   (function () {
     if (!ads.enabledHosts.includes(location.hostname)) return;
     const slot = document.querySelector('[data-native-ad]');

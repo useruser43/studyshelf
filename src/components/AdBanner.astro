@@ -18,7 +18,7 @@ const dev = import.meta.env.DEV;
   <div class="ad-slot__unit">{dev && <span class="ad-preview">Ad space (728×90 / 320×50)</span>}</div>
 </section>
 
-<script is:inline define:vars={{ ads }}>
+<script is:inline define:vars={{ ads: { enabledHosts: ads.enabledHosts, banner320: ads.banner320, banner728: ads.banner728 } }}>
   (function () {
     if (!ads.enabledHosts.includes(location.hostname)) return;
     // Banners share one global (window.atOptions), so load them one at a time.

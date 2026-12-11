@@ -123,14 +123,16 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
       })();
     </script>
 
-    <!-- Adsterra social bar: only on the real domain -->
-    <script is:inline define:vars={{ hosts: ads.enabledHosts, src: ads.socialBar }}>
-      if (hosts.includes(location.hostname)) {
-        const s = document.createElement('script');
-        s.setAttribute('data-cfasync', 'false');
-        s.src = src;
-        document.body.appendChild(s);
-      }
-    </script>
+    {/* Adsterra Social Bar: dark-look (Break Room) pages only, and only on the real domain. */}
+    {look === 'dark' && (
+      <script is:inline define:vars={{ hosts: ads.enabledHosts, src: ads.socialBar }}>
+        if (hosts.includes(location.hostname)) {
+          const s = document.createElement('script');
+          s.setAttribute('data-cfasync', 'false');
+          s.src = src;
+          document.body.appendChild(s);
+        }
+      </script>
+    )}
   </body>
 </html>
