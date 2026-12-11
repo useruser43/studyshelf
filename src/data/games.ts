@@ -66,8 +66,9 @@ export const favorites = [
 
 import { flashGames } from './flash-games';
 import { htmlTitles } from './html-titles';
+import { hidden } from './hidden';
 
-export const games: Game[] = [
+const allTitles: Game[] = [
   ...flashGames,  // Flash games: edit them in src/data/flash-games.ts
   ...htmlTitles,  // HTML5 titles: edit them in src/data/html-titles.ts
 
@@ -85,3 +86,6 @@ export const games: Game[] = [
   //   added: '2026-12-09',
   // },
 ];
+
+// What's on the shelf: everything except the hidden list (src/data/hidden.ts).
+export const games: Game[] = allTitles.filter((g) => !hidden.includes(g.slug));
