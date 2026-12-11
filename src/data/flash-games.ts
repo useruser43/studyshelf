@@ -168,20 +168,20 @@ const rows: Row[] = [
   ['zombotron', 'Zombotron', 'Action', 'Blast zombie robots in physics-based levels.'],
 ];
 
-const emojiFor: Record<Category, string> = {
+export const emojiFor: Record<Category, string> = {
   Action: '💥', Arcade: '👾', Puzzle: '🧩', Strategy: '🏰', Board: '♟️', Sports: '🏆',
   Racing: '🏁', Driving: '🚗', Simulation: '🛠️', Adventure: '🗺️', Casual: '🎈', Platformer: '🏃',
 };
 
 const palette = ['#3b6fb5', '#5a4fb0', '#2f8a83', '#b0603a', '#8a3f78', '#4c7d36', '#a2832d', '#335c99'];
-const colorFor = (slug: string) =>
+export const colorFor = (slug: string) =>
   palette[[...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % palette.length];
 
 // Card picture, checked at build time (builds run from the project root):
 // public/shots/<slug>.jpg (the title in action) first, then the older logo card
 // in public/thumbs/, else the emoji tile.
 const has = (dir: string, slug: string) => existsSync(join(process.cwd(), 'public', dir, `${slug}.jpg`));
-const imageFor = (slug: string) =>
+export const imageFor = (slug: string) =>
   has('shots', slug) ? `/shots/${slug}.jpg` : has('thumbs', slug) ? `/thumbs/${slug}.jpg` : undefined;
 
 export const flashGames: Game[] = rows.map(([slug, name, category, description]) => ({

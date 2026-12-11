@@ -15,6 +15,11 @@ export function getStaticPaths() {
 const { game } = Astro.props as { game: Game };
 const embedUrl = url(game.embed);
 const isExternal = /^https?:\/\//.test(game.embed);
+// HTML5 titles are other people's code: the sandbox stops them from
+// redirecting this page or opening pop-unders, while still letting them run.
+const sandbox = game.embed.startsWith('/apps/')
+  ? 'allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals allow-downloads allow-orientation-lock'
+  : undefined;
 ---
 <Layout noindex look="dark">
   <div class="viewer-bar">
@@ -32,6 +37,7 @@ const isExternal = /^https?:\/\//.test(game.embed);
       src={embedUrl}
       title={game.name}
       allow="fullscreen; autoplay; gamepad"
+      sandbox={sandbox}
       allowfullscreen
       loading="eager"
       data-frame

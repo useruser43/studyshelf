@@ -3,8 +3,7 @@
 //
 // Ways to add one:
 //   1. Flash (.swf): see src/data/flash-games.ts (one row each).
-//   2. HTML build: put its files in public/apps/<slug>/ (with an index.html)
-//      and set  embed: '/apps/<slug>/'
+//   2. HTML build: see src/data/html-titles.ts (files in public/apps/<slug>/).
 //   3. External: set  embed  to the full URL of an embeddable page.
 //
 // Card pictures go in public/shots/<slug>.jpg (480x300, made by scripts/make-shot.py).
@@ -66,9 +65,11 @@ export const favorites = [
 ];
 
 import { flashGames } from './flash-games';
+import { htmlTitles } from './html-titles';
 
 export const games: Game[] = [
   ...flashGames,  // Flash games: edit them in src/data/flash-games.ts
+  ...htmlTitles,  // HTML5 titles: edit them in src/data/html-titles.ts
 
   // Example (copy, uncomment, and fill in):
   // {
