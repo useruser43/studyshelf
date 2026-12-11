@@ -30,5 +30,11 @@
       <div id="gameContainer" style="width: 100vw; height: 100vh;"></div>
     </div>
     
+    <script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/slope_27Sept.json", {
+        onProgress: UnityProgress,
+        Module: { onRuntimeInitialized: function () { UnityProgress(gameInstance, "complete"); } },
+      });
+    </script>
   </body>
 </html>

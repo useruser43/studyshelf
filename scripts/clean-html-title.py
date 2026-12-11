@@ -24,7 +24,18 @@ def clean(folder: pathlib.Path, name: str) -> int:
     for f in folder.rglob('*.htm*'):
         t = f.read_text(errors='surrogateescape')
         before = len(SCRIPT.findall(t)) + len(ADSLOT.findall(t)) + len(MIRROR.findall(t))
-        t2 = SCRIPT.sub(lambda m: '' if re.search(BAD, m.group(0)) else m.group(0), t)
+        def drop(m):
+            if not re.search(BAD, m.group(0)):
+                return m.group(0)
+            # A long inline script may set up the title as well as a tracker
+            # (Slope's start-up code shared one with a proxy hack): keep it
+            # and flag it for a person to trim by hand.
+            inner = re.sub(r'^<script\b[^>]*>|</script\s*>$', '', m.group(0), flags=re.I)
+            if len(inner.strip()) > 800:
+                print(f'CHECK BY HAND: {f}: long script mentions a tracker: {" ".join(inner.split())[:120]}')
+                return m.group(0)
+            return ''
+        t2 = SCRIPT.sub(drop, t)
         t2 = MIRROR.sub('', ADSLOT.sub('', t2))
         if f.name == 'index.html' and f.parent == folder:
             title = f'<title>{html.escape(name)}</title>'
