@@ -1,0 +1,47 @@
+---
+// Break Room memory, kept only in this browser (no account, nothing sent):
+// recent titles, saved titles, the day streak and today's Daily pick.
+// Loaded on every Break Room page; pages use window.SL.
+import { dailyPool } from '../data/daily';
+---
+<script is:inline define:vars={{ pool: dailyPool }}>
+  (function () {
+    const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+    const localDay = (d = new Date()) => d.toLocaleDateString('en-CA');
+    const nyDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+    const yesterday = () => localDay(new Date(Date.now() - 86400000));
+
+    const SL = {
+      recent: () => read('sl-recent', []),
+      saved: () => read('sl-saved', []),
+      isSaved: (s) => SL.saved().includes(s),
+      toggleSaved(s) {
+        const list = SL.saved().filter((x) => x !== s);
+        const on = list.length === SL.saved().length;
+        if (on) list.unshift(s);
+        write('sl-saved', list);
+        return on;
+      },
+      daily() {
+        if (!pool.length) return null;
+        const [y, m, d] = nyDay().split('-').map(Number);
+        const n = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
+        return pool[n % pool.length];
+      },
+      dailyDone: () => read('sl-daily-done', '') === nyDay(),
+      streak() {
+        const st = read('sl-streak', null);
+        return st && (st.last === localDay() || st.last === yesterday()) ? st.n : 0;
+      },
+      recordOpen(s) {
+        write('sl-recent', [s, ...SL.recent().filter((x) => x !== s)].slice(0, 12));
+        const st = read('sl-streak', null);
+        const today = localDay();
+        if (!st || st.last !== today) write('sl-streak', { last: today, n: st && st.last === yesterday() ? st.n + 1 : 1 });
+        if (s === SL.daily()) write('sl-daily-done', nyDay());
+      },
+    };
+    window.SL = SL;
+  })();
+</script>

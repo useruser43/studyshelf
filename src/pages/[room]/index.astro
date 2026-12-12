@@ -29,6 +29,11 @@ const usedCategories = categories.filter((c) => counts.has(c));
 
 // The banner sits inside the grid; tiles flow around it (grid-auto-flow: dense).
 const AD_AFTER = 8;
+
+// Top this week, before the stats arrive (or when there's little data): the
+// shelf's own order. The script below swaps in this week's most-opened titles.
+const TOP_N = 12;
+const topFallback = sorted.slice(0, TOP_N);
 ---
 <Layout noindex look="dark">
   <header class="shelf-bar">
@@ -41,10 +46,41 @@ const AD_AFTER = 8;
     </button>
   </header>
 
+  <section class="spotlight is-single" data-spotlight aria-label="Today">
+    <a class="spot spot--daily" data-daily hidden>
+      <span class="spot__pic"><img alt="" width="480" height="300" data-spot-img /></span>
+      <span class="spot__body">
+        <span class="spot__label">★ Daily pick</span>
+        <span class="spot__name" data-spot-name></span>
+        <span class="spot__meta" data-spot-meta></span>
+        <span class="spot__go">Open →</span>
+      </span>
+    </a>
+    <a class="spot spot--trend" data-trend hidden>
+      <span class="spot__pic"><img alt="" width="480" height="300" data-spot-img /></span>
+      <span class="spot__body">
+        <span class="spot__label"><span class="live-dot" aria-hidden="true"></span><span data-trend-label>Trending now</span></span>
+        <span class="spot__name" data-spot-name></span>
+        <span class="spot__meta" data-spot-meta></span>
+      </span>
+    </a>
+  </section>
+
+  <section class="row" aria-labelledby="top-row-title">
+    <h2 class="row__title" id="top-row-title">Top this week</h2>
+    <div class="row__track" data-toprow>
+      {topFallback.map((game) => <GameCard game={game} />)}
+    </div>
+  </section>
+
+  <section class="row row--small" aria-labelledby="yours-row-title" data-yours-wrap hidden>
+    <h2 class="row__title" id="yours-row-title">Yours</h2>
+    <div class="row__track" data-yours></div>
+  </section>
+
   <NativeAd class="native-ad--top" />
 
   <div class="category-chips" role="group" aria-label="Filter by category">
-    <button class="chip" type="button" data-category="__top" data-top hidden>Top</button>
     <button class="chip active" type="button" data-category="">All</button>
     {usedCategories.map((c) => (
       <button class="chip" type="button" data-category={c}>{c}</button>
@@ -73,16 +109,14 @@ const AD_AFTER = 8;
     const cards = [...document.querySelectorAll('[data-grid] .tile')];
     const empty = document.querySelector('[data-empty]');
     let category = '';
-    let topRank = new Map();
 
     function apply() {
       const q = (search?.value || '').trim().toLowerCase();
       let shown = 0;
       for (const card of cards) {
-        const inCategory = category === '__top' ? topRank.has(card.dataset.slug) : !category || card.dataset.category === category;
-        const match = inCategory && (!q || card.dataset.name.includes(q) || card.dataset.description.includes(q));
+        const match = (!category || card.dataset.category === category) &&
+          (!q || card.dataset.name.includes(q) || card.dataset.description.includes(q));
         card.hidden = !match;
-        card.style.order = category === '__top' && match ? String(topRank.get(card.dataset.slug)) : '';
         if (match) shown++;
       }
       if (cards.length) empty.hidden = shown > 0;
@@ -97,16 +131,6 @@ const AD_AFTER = 8;
       chips.forEach((c) => c.classList.toggle('active', c === chip));
       apply();
     }));
-    // "Top": this week's most-opened titles, from the stats API. The chip
-    // stays hidden when the API isn't there or nothing has been opened yet.
-    fetch('/api/t')
-      .then((r) => (r.ok && (r.headers.get('Content-Type') || '').includes('json') ? r.json() : null))
-      .then((data) => {
-        if (!data || !data.week || !data.week.length) return;
-        topRank = new Map(data.week.map(([s], i) => [s, i + 1]));
-        document.querySelector('[data-top]').hidden = false;
-      })
-      .catch(() => {});
     // Press "/" to jump to search.
     document.addEventListener('keydown', (e) => {
       if (e.key === '/' && search && document.activeElement !== search) { e.preventDefault(); search.focus(); }
@@ -117,5 +141,107 @@ const AD_AFTER = 8;
       const pick = (pool.length ? pool : cards)[Math.floor(Math.random() * (pool.length || cards.length))];
       if (pick) location.href = pick.href;
     });
+  })();
+</script>
+
+<script is:inline define:vars={{ topN: TOP_N }}>
+  // Daily pick, Trending now, Top this week and Yours. Cards are copies of
+  // the shelf's own cards. Daily pick and Yours need no server; Trending and
+  // the live Top list come from /api/t and stay quiet if it can't be reached.
+  (function () {
+    const SL = window.SL;
+    const grid = new Map([...document.querySelectorAll('[data-grid] .tile')].map((c) => [c.dataset.slug, c]));
+    const copy = (slug) => { const c = grid.get(slug); return c ? c.cloneNode(true) : null; };
+    const fill = (track, slugs) => { track.replaceChildren(...slugs.map(copy).filter(Boolean)); };
+    const band = document.querySelector('[data-spotlight]');
+
+    function spot(el, slug, meta) {
+      const card = grid.get(slug);
+      if (!card) { el.hidden = true; return false; }
+      el.href = card.href;
+      el.dataset.slug = slug;
+      const img = card.querySelector('img');
+      const pic = el.querySelector('[data-spot-img]');
+      if (img) { pic.src = img.getAttribute('src'); pic.hidden = false; } else pic.hidden = true;
+      el.querySelector('[data-spot-name]').textContent = card.querySelector('.tile__name').textContent;
+      el.querySelector('[data-spot-meta]').textContent = meta;
+      el.hidden = false;
+      return true;
+    }
+
+    // Saved stars on every card (shelf and rows): shown on hover, always when saved.
+    function stars(root) {
+      root.querySelectorAll('.tile').forEach((card) => {
+        let star = card.querySelector('.tile__star');
+        if (!star) {
+          star = document.createElement('span');
+          star.className = 'tile__star';
+          star.setAttribute('role', 'button');
+          star.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            SL.toggleSaved(card.dataset.slug);
+            refreshSaved();
+          });
+          card.querySelector('.tile__pic').appendChild(star);
+        }
+        const on = SL.isSaved(card.dataset.slug);
+        star.classList.toggle('is-saved', on);
+        star.textContent = on ? '★' : '☆';
+        star.setAttribute('aria-label', on ? 'Saved' : 'Save');
+      });
+    }
+
+    function yours() {
+      const wrap = document.querySelector('[data-yours-wrap]');
+      const list = [...new Set([...SL.saved(), ...SL.recent()])].filter((s) => grid.has(s));
+      fill(document.querySelector('[data-yours]'), list.slice(0, 24));
+      wrap.hidden = list.length === 0;
+    }
+
+    function refreshSaved() { yours(); stars(document); }
+
+    // Daily pick (+ streak / opened today).
+    const daily = SL && SL.daily();
+    function dailyMeta() {
+      const bits = [];
+      const n = SL.streak();
+      if (n >= 2) bits.push('🔥 ' + n + '-day streak');
+      if (SL.dailyDone()) bits.push('✓ Opened today');
+      return bits.join(' · ') || 'Today only';
+    }
+    if (daily) spot(document.querySelector('[data-daily]'), daily, dailyMeta());
+    if (SL) refreshSaved();
+
+    // Trending now / Popular this week, and the live Top list.
+    const trendEl = document.querySelector('[data-trend]');
+    const fallbackTop = [...document.querySelectorAll('[data-toprow] .tile')].map((c) => c.dataset.slug);
+    async function live() {
+      let data;
+      try {
+        const res = await fetch('/api/t', { cache: 'no-cache' });
+        if (!res.ok || !(res.headers.get('Content-Type') || '').includes('json')) throw 0;
+        data = await res.json();
+      } catch { trendEl.hidden = true; band.classList.add('is-single'); return; }
+      const now = (data.now || []).filter(([s, n]) => s !== daily && grid.has(s) && n >= 3);
+      const week = (data.week || []).filter(([s]) => s !== daily && grid.has(s));
+      let shown = false;
+      if (now.length) {
+        trendEl.querySelector('[data-trend-label]').textContent = 'Trending now';
+        trendEl.classList.add('is-live');
+        shown = spot(trendEl, now[0][0], now[0][1].toLocaleString() + ' opened in the last 4 hours');
+      } else if (week.length) {
+        trendEl.querySelector('[data-trend-label]').textContent = 'Popular this week';
+        trendEl.classList.remove('is-live');
+        shown = spot(trendEl, week[0][0], week[0][1].toLocaleString() + (week[0][1] === 1 ? ' open' : ' opens') + ' this week');
+      } else trendEl.hidden = true;
+      band.classList.toggle('is-single', !shown);
+
+      const top = [...new Set([...(data.week || []).map(([s]) => s).filter((s) => grid.has(s)), ...fallbackTop])].slice(0, topN);
+      fill(document.querySelector('[data-toprow]'), top);
+      if (SL) stars(document.querySelector('[data-toprow]'));
+    }
+    live();
+    setInterval(() => { if (!document.hidden) live(); }, 60000);
   })();
 </script>

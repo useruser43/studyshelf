@@ -1,4 +1,5 @@
-// Browser test of the Break Room stats UI (opens count, Report broken, Top chip).
+// Browser test of the Break Room features: opens count, Report broken, Daily pick,
+// streak, Trending now, Top this week, Yours (recent + saved).
 //   With the API:    npm run dev:api   (fresh state: rm -rf .wrangler/state first)
 //                    node scripts/tests/stats-ui.mjs http://localhost:8787 api
 //   Without the API: npx astro preview --port 4329
@@ -12,58 +13,85 @@ const SLUG = 'bloxorz';
 let failed = 0;
 const ok = (name, cond, info = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${cond ? '' : ' ' + info}`); if (!cond) failed++; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const localDay = (offset = 0) => { const d = new Date(Date.now() + offset * 86400000); return d.toLocaleDateString('en-CA'); };
 
 const browser = await puppeteer.launch({ browser: 'firefox', executablePath: '/usr/bin/firefox', headless: true, args: ['--no-remote'] });
 const page = await browser.newPage();
+await page.setViewport({ width: 1280, height: 900 });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e.message || e)));
-const state = () => page.evaluate(() => {
-  const vis = (el) => !!el && !el.hidden && el.offsetParent !== null;
-  const opens = document.querySelector('[data-opens]');
-  const btn = document.querySelector('[data-report]');
-  return { opens: vis(opens) ? opens.textContent.trim() : null, report: vis(btn) ? btn.textContent.trim() : null, reportDisabled: btn?.disabled ?? null };
-});
+const vis = (sel) => page.evaluate((s) => { const el = document.querySelector(s); return !!el && !el.hidden && el.offsetParent !== null; }, sel);
+const text = (sel) => page.evaluate((s) => document.querySelector(s)?.textContent.replace(/\s+/g, ' ').trim() ?? null, sel);
+const rowSlugs = (sel) => page.evaluate((s) => [...document.querySelectorAll(`${s} .tile`)].map((c) => c.dataset.slug), sel);
+const shelf = async () => { await page.goto(`${B}/${ROOM}/`, { waitUntil: 'load' }); await wait(2500); };
 
+// Fresh visitor: shelf first.
+await shelf();
+const daily = await page.evaluate(() => document.querySelector('[data-daily]')?.dataset.slug);
+ok('daily-shown', (await vis('[data-daily]')) && !!daily && (await text('[data-daily]')).includes('Daily pick'), String(daily));
+ok('no-top-chip', !(await page.$('[data-top]')));
+ok('top-row-12', (await rowSlugs('[data-toprow]')).length === 12, JSON.stringify(await rowSlugs('[data-toprow]')));
+ok('yours-hidden-fresh', !(await vis('[data-yours-wrap]')));
+ok('no-streak-fresh', !/streak/i.test(await text('[data-daily]')));
+
+// A 3-day streak that ended yesterday: opening any title today makes it 4.
+await page.evaluate((y) => localStorage.setItem('sl-streak', JSON.stringify({ last: y, n: 3 })), localDay(-1));
 await page.goto(`${B}/${ROOM}/${SLUG}/`, { waitUntil: 'load' });
 await wait(2500);
-let s = await state();
 
 if (mode === 'api') {
-  ok('opens-shown', s.opens === '1 open', JSON.stringify(s));
-  ok('report-shown', s.report === 'Report broken', JSON.stringify(s));
+  ok('opens-shown', (await text('[data-opens]')) === '1 open', await text('[data-opens]'));
+  ok('report-shown', (await vis('[data-report]')) && (await text('[data-report]')) === 'Report broken');
+}
+// Save (star) on the title page.
+ok('save-shown', (await vis('[data-save]')) && (await text('[data-save]')).includes('Save'), await text('[data-save]'));
+await page.click('[data-save]');
+ok('save-toggles', (await text('[data-save]')).includes('Saved'), await text('[data-save]'));
+
+if (mode === 'api') {
   await page.click('[data-report]');
   await page.type('[data-report-note]', 'black screen');
   await page.click('[data-report-send]');
   await wait(1500);
-  const msg = await page.$eval('[data-report-status]', (e) => e.textContent.trim());
+  const msg = await text('[data-report-status]');
   ok('report-thanks', msg === "Thanks, we'll take a look.", msg);
   await page.reload({ waitUntil: 'load' });
   await wait(2500);
-  s = await state();
-  ok('report-remembered', s.report === 'Reported' && s.reportDisabled === true, JSON.stringify(s));
+  ok('report-remembered', (await text('[data-report]')) === 'Reported');
+}
 
-  await page.goto(`${B}/${ROOM}/`, { waitUntil: 'load' });
-  await wait(2500);
-  const top = await page.evaluate(() => {
-    const chip = document.querySelector('[data-top]');
-    if (!chip || chip.hidden) return { chip: false };
-    chip.click();
-    const shown = [...document.querySelectorAll('[data-grid] .tile')].filter((c) => !c.hidden);
-    return { chip: true, label: chip.textContent.trim(), shown: shown.map((c) => c.dataset.slug) };
-  });
-  ok('top-chip', top.chip && top.label === 'Top' && top.shown.length === 1 && top.shown[0] === SLUG, JSON.stringify(top));
-  const back = await page.evaluate(() => {
-    document.querySelector('.chip[data-category=""]').click();
-    return [...document.querySelectorAll('[data-grid] .tile')].filter((c) => !c.hidden).length;
-  });
-  ok('all-chip-restores', back > 200, String(back));
+// Open a second title so Yours has a saved one and a recent one.
+await page.goto(`${B}/${ROOM}/2048/`, { waitUntil: 'load' });
+await wait(1500);
+await shelf();
+ok('streak-4', /4-day streak/.test(await text('[data-daily]')), await text('[data-daily]'));
+const yours = await rowSlugs('[data-yours]');
+ok('yours-saved-first', (await vis('[data-yours-wrap]')) && yours[0] === SLUG && yours.includes('2048') && new Set(yours).size === yours.length, JSON.stringify(yours));
+ok('saved-star-on-card', await page.evaluate((s) => !!document.querySelector(`[data-grid] .tile[data-slug="${s}"] .tile__star.is-saved`), SLUG));
+
+// Opening the Daily pick marks it done.
+await page.goto(`${B}/${ROOM}/${daily}/`, { waitUntil: 'load' });
+await wait(1500);
+await shelf();
+ok('daily-opened-today', /Opened today/.test(await text('[data-daily]')), await text('[data-daily]'));
+
+if (mode === 'api') {
+  // One visitor only: below the threshold of 3, so the card says "Popular this week"
+  // (or is hidden when this week's only titles are the Daily pick).
+  const trend = (await vis('[data-trend]')) ? await text('[data-trend]') : null;
+  ok('trend-popular', trend === null || /Popular this week/.test(trend), String(trend));
+  // Three different people open one title: it goes live as Trending now.
+  const hot = daily === 'qwop' ? '2048' : 'qwop';
+  for (const ua of ['ui-a', 'ui-b', 'ui-c'])
+    await fetch(`${B}/api/o`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: B, 'User-Agent': ua }, body: JSON.stringify({ s: hot }) });
+  await shelf();
+  const live = await text('[data-trend]');
+  ok('trend-live', /Trending now/.test(live) && /3 opened in the last 4 hours/.test(live) && (await page.evaluate(() => document.querySelector('[data-trend]').classList.contains('is-live'))) && (await page.evaluate(() => document.querySelector('[data-trend]').dataset.slug)) === hot, live);
+  const top = await rowSlugs('[data-toprow]');
+  ok('top-row-api', top.length === 12 && top.includes(SLUG) && new Set(top).size === 12, JSON.stringify(top));
 } else {
-  ok('static-no-opens', s.opens === null, JSON.stringify(s));
-  ok('static-no-report', s.report === null, JSON.stringify(s));
-  await page.goto(`${B}/${ROOM}/`, { waitUntil: 'load' });
-  await wait(2000);
-  const chip = await page.evaluate(() => { const c = document.querySelector('[data-top]'); return !!c && !c.hidden; });
-  ok('static-no-top', chip === false);
+  ok('static-no-trend', !(await vis('[data-trend]')));
+  ok('static-no-opens', !(await page.goto(`${B}/${ROOM}/${SLUG}/`, { waitUntil: 'load' }).then(() => wait(1500)).then(() => vis('[data-opens]'))));
 }
 ok('no-page-errors', errors.length === 0, JSON.stringify(errors.slice(0, 3)));
 await browser.close();

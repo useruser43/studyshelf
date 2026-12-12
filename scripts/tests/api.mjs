@@ -44,7 +44,16 @@ const admin = (path, init = {}, key = KEY) =>
   const a = await post('/api/o', { s: SLUG });
   const b = await post('/api/o', { s: SLUG });
   const t = await (await fetch(B + '/api/t')).json();
+  const jb = await b.json();
   ok('o-ok', a.status === 200 && b.status === 200 && t.total?.[SLUG] === 1 && t.week?.[0]?.[0] === SLUG, JSON.stringify(t));
+  ok('o-total', jb.total === 1, JSON.stringify(jb));
+}
+// t-now: different people who opened a title in the last 4 hours, most first.
+{
+  await post('/api/o', { s: SLUG2 }, { ua: 'test-ua-now-a' });
+  await post('/api/o', { s: SLUG2 }, { ua: 'test-ua-now-b' });
+  const t = await (await fetch(B + '/api/t')).json();
+  ok('t-now', Array.isArray(t.now) && t.now[0]?.[0] === SLUG2 && t.now[0]?.[1] === 2 && t.now.some(([s, n]) => s === SLUG && n === 1), JSON.stringify(t.now));
 }
 // r-ok / r-dup: second report the same day from the same visitor is a duplicate.
 {

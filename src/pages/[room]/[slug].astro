@@ -25,6 +25,7 @@ const sandbox = game.embed.startsWith('/apps/')
   <div class="viewer-bar">
     <a class="back-link" href={url(`/${room}/`)}>← Break Room</a>
     <h1>{game.name}</h1>
+    <button class="save-btn" type="button" data-save aria-pressed="false"><span aria-hidden="true">☆</span> Save</button>
     <div class="viewer-bar__actions">
       <button class="secondary-button" type="button" data-reload>Reload</button>
       <button class="secondary-button" type="button" data-fullscreen>Fullscreen</button>
@@ -87,19 +88,34 @@ const sandbox = game.embed.startsWith('/apps/')
 </script>
 
 <script is:inline define:vars={{ slug: game.slug }}>
+  // Remember this open (recent list, streak, Daily pick) and wire up Save.
+  (function () {
+    if (!window.SL) return;
+    SL.recordOpen(slug);
+    const btn = document.querySelector('[data-save]');
+    const show = (on) => {
+      btn.innerHTML = on ? '<span aria-hidden="true">★</span> Saved' : '<span aria-hidden="true">☆</span> Save';
+      btn.classList.toggle('is-saved', on);
+      btn.setAttribute('aria-pressed', String(on));
+    };
+    show(SL.isSaved(slug));
+    btn.addEventListener('click', () => show(SL.toggleSaved(slug)));
+  })();
+</script>
+
+<script is:inline define:vars={{ slug: game.slug }}>
   // Stats: count this open, show the total, and offer "Report broken".
   // Everything stays hidden when the stats API isn't there (local dev, previews).
   (async function () {
     const post = (path, body) => fetch(path, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    try { await post('/api/o', { s: slug }); } catch {}
     let data;
     try {
-      const res = await fetch('/api/t');
+      const res = await post('/api/o', { s: slug });
       if (!res.ok || !(res.headers.get('Content-Type') || '').includes('json')) return;
       data = await res.json();
     } catch { return; }
 
-    const n = (data.total && data.total[slug]) || 0;
+    const n = data.total || 0;
     const opens = document.querySelector('[data-opens]');
     if (n > 0) { opens.textContent = n.toLocaleString() + (n === 1 ? ' open' : ' opens'); opens.hidden = false; }
 

@@ -1,9 +1,9 @@
 // Stats Worker: handles /api/* only (wrangler.jsonc run_worker_first); every
 // other request is a static file from dist/.
 //
-//   POST /api/o            {s}          count an open (once per visitor, title, hour)
+//   POST /api/o            {s}          count an open (once per visitor, title, hour) → {ok, total}
 //   POST /api/r            {s, n?}      report a problem (once per visitor, title, day)
-//   GET  /api/t                         top this week + all-time totals
+//   GET  /api/t                         top this week, trending (people, last 4 hours), all-time totals
 //   GET  /api/x            (admin)      full stats for the weekly briefing
 //   POST /api/x/resolve    (admin) {s, action}   mark a title's open reports handled
 //
@@ -19,6 +19,7 @@ const MAX_NOTE = 200;
 const BROKEN_REPORTERS = 3;
 const BROKEN_DAYS = 14;
 const TOP_N = 12;
+const TRENDING_HOURS = 4;
 const KEEP_OPENS_DAYS = 60;
 
 const json = (data: unknown, status = 200, extra: Record<string, string> = {}) =>
@@ -66,8 +67,13 @@ async function top(db: D1Database) {
     .bind(daysAgo(6), TOP_N)
     .all<{ slug: string; n: number }>();
   const totals = await db.prepare('SELECT slug, n FROM open_totals').all<{ slug: string; n: number }>();
+  const now = await db
+    .prepare('SELECT slug, COUNT(DISTINCT visitor) AS n FROM opens WHERE hour > ? GROUP BY slug ORDER BY n DESC, slug LIMIT 5')
+    .bind(hourNumber() - TRENDING_HOURS)
+    .all<{ slug: string; n: number }>();
   return {
     week: week.results.map((r) => [r.slug, r.n]),
+    now: now.results.map((r) => [r.slug, r.n]),
     total: Object.fromEntries(totals.results.map((r) => [r.slug, r.n])),
   };
 }
@@ -113,7 +119,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
   const route = `${req.method} ${url.pathname.replace(/\/+$/, '')}`;
   const known = ['/api/o', '/api/r', '/api/t', '/api/x', '/api/x/resolve'];
   if (!known.includes(url.pathname.replace(/\/+$/, ''))) return fail(404, 'not found');
-  if (!env.DB) return route === 'GET /api/t' ? json({ week: [], total: {} }) : fail(503, 'no database');
+  if (!env.DB) return route === 'GET /api/t' ? json({ week: [], now: [], total: {} }) : fail(503, 'no database');
   const db = env.DB;
 
   switch (route) {
@@ -122,7 +128,7 @@ async function handle(req: Request, env: Env): Promise<Response> {
         await ensureSchema(db);
         return json(await top(db), 200, { 'Cache-Control': 'public, max-age=60' });
       } catch {
-        return json({ week: [], total: {} });
+        return json({ week: [], now: [], total: {} });
       }
     }
     case 'POST /api/o':
@@ -141,7 +147,8 @@ async function handle(req: Request, env: Env): Promise<Response> {
         const r = await db.prepare('INSERT OR IGNORE INTO opens (slug, visitor, hour, day) VALUES (?, ?, ?, ?)').bind(slug, who, hourNumber(), day).run();
         if (r.meta.changes > 0)
           await db.prepare('INSERT INTO open_totals (slug, n) VALUES (?, 1) ON CONFLICT(slug) DO UPDATE SET n = n + 1').bind(slug).run();
-        return json({ ok: true });
+        const total = (await db.prepare('SELECT n FROM open_totals WHERE slug = ?').bind(slug).first<number>('n')) ?? 0;
+        return json({ ok: true, total });
       }
       const note = typeof body.n === 'string' ? body.n.trim().slice(0, MAX_NOTE) : '';
       const r = await db

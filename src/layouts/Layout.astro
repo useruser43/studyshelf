@@ -4,6 +4,7 @@ import '@fontsource-variable/space-grotesk/wght.css';
 import '../styles/global.css';
 import { site, ads } from '../data/site';
 import { url } from '../lib/url';
+import RoomState from '../components/RoomState.astro';
 
 interface Props {
   title?: string;
@@ -64,6 +65,7 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
     </script>
   </head>
   <body>
+    {look === 'dark' && <RoomState />}
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href={url('/')}>
