@@ -1,6 +1,6 @@
 ---
 // Adsterra native banner. Use at most once per page (its container id is unique).
-// Dev-only placeholder like AdBanner.
+// Dev-only placeholder like AdBanner. Runs inside a sandboxed frame like AdBanner.
 import { ads } from '../data/site';
 
 interface Props { class?: string }
@@ -15,7 +15,6 @@ const dev = import.meta.env.DEV;
 >
   <p class="ad-label">Sponsored</p>
   <div class="native-ad__host">
-    <div id={ads.native.container}></div>
     {dev && <span class="ad-preview">Native ad space</span>}
   </div>
 </section>
@@ -27,10 +26,23 @@ const dev = import.meta.env.DEV;
     const slot = document.querySelector('[data-native-ad]');
     if (!slot) return;
     slot.hidden = false;
-    const s = document.createElement('script');
-    s.async = true;
-    s.setAttribute('data-cfasync', 'false');
-    s.src = ads.native.src;
-    slot.querySelector('.native-ad__host').prepend(s);
+    const frame = document.createElement('iframe');
+    frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    frame.title = 'Sponsored';
+    frame.style.border = '0';
+    frame.style.display = 'block';
+    frame.style.width = '100%';
+    frame.style.height = '260px';
+    frame.setAttribute('scrolling', 'no');
+    frame.srcdoc = '<!doctype html><html><head><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
+      + '<div id="' + ads.native.container + '"></div>'
+      + '<script async data-cfasync="false" src="' + ads.native.src + '"><\/script>'
+      + '<script>new ResizeObserver(function () { parent.postMessage({ slAdHeight: document.documentElement.scrollHeight }, "*"); }).observe(document.body);<\/script>'
+      + '</body></html>';
+    window.addEventListener('message', (e) => {
+      if (e.source !== frame.contentWindow || !e.data || typeof e.data.slAdHeight !== 'number') return;
+      frame.style.height = Math.max(0, Math.min(600, Math.round(e.data.slAdHeight))) + 'px';
+    });
+    slot.querySelector('.native-ad__host').prepend(frame);
   })();
 </script>

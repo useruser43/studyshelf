@@ -1,6 +1,7 @@
 ---
 // Adsterra banner: 728x90 on desktop, 320x50 on screens under 960px.
-// Only loads on the hostnames in src/data/site.ts. In `npm run dev` a dashed
+// Only loads on the hostnames in src/data/site.ts. The ad runs inside a
+// sandboxed frame: it can't cover, redirect or pop up over the page. In `npm run dev` a dashed
 // placeholder shows where it will sit, so layouts can be checked locally.
 import { ads } from '../data/site';
 
@@ -22,8 +23,6 @@ const dev = import.meta.env.DEV;
   (function () {
     if (!ads.enabledHosts.includes(location.hostname)) return;
     try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; if (ads.skipTimeZones.some((z) => tz.startsWith(z))) return; } catch {}
-    // Banners share one global (window.atOptions), so load them one at a time.
-    window.__ssAdQueue = window.__ssAdQueue || Promise.resolve();
     document.querySelectorAll('[data-ad-banner]:not([data-ad-loaded])').forEach((slot) => {
       slot.dataset.adLoaded = '1';
       slot.hidden = false;
@@ -31,15 +30,19 @@ const dev = import.meta.env.DEV;
       const host = slot.querySelector('.ad-slot__unit');
       host.style.width = unit.width + 'px';
       host.style.height = unit.height + 'px';
-      window.__ssAdQueue = window.__ssAdQueue.then(() => new Promise((done) => {
-        window.atOptions = { key: unit.key, format: 'iframe', height: unit.height, width: unit.width, params: {} };
-        const s = document.createElement('script');
-        s.src = unit.src;
-        s.async = false;
-        s.onload = s.onerror = () => done();
-        setTimeout(done, 12000);
-        host.appendChild(s);
-      }));
+      const options = { key: unit.key, format: 'iframe', height: unit.height, width: unit.width, params: {} };
+      const frame = document.createElement('iframe');
+      frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox');
+      frame.title = 'Advertisement';
+      frame.width = String(unit.width);
+      frame.height = String(unit.height);
+      frame.style.border = '0';
+      frame.style.display = 'block';
+      frame.setAttribute('scrolling', 'no');
+      frame.srcdoc = '<!doctype html><html><head><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
+        + '<script>window.atOptions = ' + JSON.stringify(options) + ';<\/script>'
+        + '<script src="' + unit.src + '"><\/script></body></html>';
+      host.appendChild(frame);
     });
   })();
 </script>

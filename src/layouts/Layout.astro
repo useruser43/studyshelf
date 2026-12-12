@@ -142,18 +142,5 @@ const csp = "object-src 'none'; base-uri 'self'; form-action 'self'";
       </script>
     )}
 
-    {/* Adsterra Social Bar: dark-look (Break Room) pages only, and only on the real domain. */}
-    {look === 'dark' && (
-      <script is:inline define:vars={{ hosts: ads.enabledHosts, skip: ads.skipTimeZones, src: ads.socialBar }}>
-        let tz = '';
-        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
-        if (hosts.includes(location.hostname) && !skip.some((z) => tz.startsWith(z))) {
-          const s = document.createElement('script');
-          s.setAttribute('data-cfasync', 'false');
-          s.src = src;
-          document.body.appendChild(s);
-        }
-      </script>
-    )}
   </body>
 </html>

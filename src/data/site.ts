@@ -8,7 +8,10 @@ export const site = {
   supportEmail: 'support@studyledge.com',
 };
 
-// Adsterra units, all for studyledge.com (native + Social Bar 2026-12-10, banners 2026-12-11).
+// Adsterra units, all for studyledge.com (native 2026-12-10, banners 2026-12-11).
+// The Social Bar was removed 2026-12-12: it showed a full-screen scam/adult ad.
+// Every unit runs inside a sandboxed frame (AdBanner.astro, NativeAd.astro) so an ad can
+// never cover, redirect or pop up over the page; only a click opens a new tab.
 // Ads only load on these hostnames, so local dev and preview URLs never show ads
 // (prevents accidental invalid traffic on your Adsterra account).
 export const ads = {
@@ -33,5 +36,4 @@ export const ads = {
     src: 'https://bauval.org/21/3c343823404d9e83a87c7c149d72b8b4',
     container: 'container-3c343823404d9e83a87c7c149d72b8b4',
   },
-  socialBar: 'https://bauval.org/14/5d21f979ca00dc3efa61e544b885bf26',
 };
