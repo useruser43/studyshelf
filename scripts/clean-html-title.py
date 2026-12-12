@@ -5,7 +5,7 @@ Usage:
 
 In every .html file in the folder it removes <script> tags that load or set up
 Google Analytics/Tag Manager, AdSense, OneSignal push, arc.io, AdinPlay, Baidu
-and similar, plus leftover mirror-site scripts (/js/main.js, /cloak.js), and
+and similar, plus leftover mirror-site scripts (/js/main.js, /js/all.js, /cloak.js), and
 sets the page <title> to <Name>. Then check the title in a browser: anything
 it still loads from another host shows up in the Network tab.
 """
@@ -16,7 +16,7 @@ BAD = (r'googletagmanager|googlesyndication|google-analytics|onesignal|arc\.io|a
        r'gtag\(|dataLayer|OneSignal|aiptag|_hmt|GoogleAnalyticsObject')
 SCRIPT = re.compile(r'<script\b[^>]*>.*?</script\s*>', re.S | re.I)
 ADSLOT = re.compile(r'<ins\b[^>]*adsbygoogle[^>]*>.*?</ins>', re.S | re.I)
-MIRROR = re.compile(r'<script\b[^>]*src=["\']/(js/main\.js|cloak\.js)["\'][^>]*>\s*</script>', re.I)
+MIRROR = re.compile(r'<script\b[^>]*src=["\']/(js/main\.js|js/all\.js|cloak\.js)["\'][^>]*>\s*</script>', re.I)
 
 
 def clean(folder: pathlib.Path, name: str) -> int:

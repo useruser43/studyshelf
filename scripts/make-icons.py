@@ -23,6 +23,12 @@ R = 2  # render at 2x, then shrink, for clean edges
 
 # Official square art found inside the title folders (checked by eye).
 ICON_SOURCES = {
+    'fireboy-and-watergirl-3': 'public/apps/fireboy-and-watergirl-3/icon.png',
+    'moto-x3m-spooky-land': 'public/apps/moto-x3m-spooky-land/icon.png',
+    'moto-x3m-winter': 'public/apps/moto-x3m-winter/download.jpeg',
+    'moto-x3m-pool-party': 'public/apps/moto-x3m-pool-party/splash.jpg',
+    'drift-boss': 'public/apps/drift-boss/icon.png',
+    'time-shooter-3': 'public/apps/time-shooter-3/logo.png',
     'retro-bowl': 'public/apps/retro-bowl/img/icon.jpg',
     'bitlife': 'public/apps/bitlife/logo.png',
     'vex-6': 'public/apps/vex-6/assets/icon.jpeg',
