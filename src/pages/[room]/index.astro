@@ -5,17 +5,20 @@ import AdBanner from '../../components/AdBanner.astro';
 import NativeAd from '../../components/NativeAd.astro';
 import { games, categories, favorites } from '../../data/games';
 import { room } from '../../data/room';
+import officialIcons from '../../data/official-icons.json';
 
 export function getStaticPaths() {
   return [{ params: { room } }];
 }
 
-// Order: favorites (in their listed order), then A–Z ignoring a leading "The",
-// then titles without a card image.
+// Order: titles with a real (official) icon first, then those with a
+// generated icon. Within each: favorites (in their listed order), then A–Z
+// ignoring a leading "The".
 const sortKey = (name: string) => name.replace(/^the\s+/i, '').toLowerCase();
 const favRank = new Map(favorites.map((slug, i) => [slug, i]));
+const real = new Set<string>(officialIcons);
 const sorted = [...games].sort((a, b) => {
-  const group = (g: typeof a) => (favRank.has(g.slug) ? 0 : g.image ? 1 : 2);
+  const group = (g: typeof a) => (real.has(g.slug) ? 0 : 2) + (favRank.has(g.slug) ? 0 : 1);
   return (
     group(a) - group(b) ||
     (favRank.get(a.slug) ?? 0) - (favRank.get(b.slug) ?? 0) ||

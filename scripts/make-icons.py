@@ -8,6 +8,7 @@ Sources, in order:
 Usage: python3 scripts/make-icons.py [slug ...]   (no slugs = every title)
 """
 import glob
+import json
 import os
 import re
 import sys
@@ -93,7 +94,7 @@ def generated(slug, name):
         lines.append(cur)
         return lines
 
-    for px in range(54 * R, 16 * R, -R):
+    for px in range(34 * R, 14 * R, -R):
         f = font(px)
         lines = layout(f)
         if len(lines) <= 3 and max(d.textlength(l, font=f) for l in lines) <= S - 2 * pad:
@@ -112,11 +113,16 @@ def generated(slug, name):
     return base.resize((SIZE, SIZE), Image.LANCZOS)
 
 
-def official(slug):
+def official_source(slug):
     p = ICON_SOURCES.get(slug)
     if not p:
         art = glob.glob(os.path.join(ROOT, 'scripts', 'icon-art', slug + '.*'))
         p = art[0] if art else None
+    return p
+
+
+def official(slug):
+    p = official_source(slug)
     if not p:
         return None
     im = Image.open(os.path.join(ROOT, p) if not os.path.isabs(p) else p)
@@ -134,6 +140,11 @@ def main():
     for slug in slugs:
         im = official(slug) or generated(slug, rows[slug])
         im.save(os.path.join(OUT, slug + '.webp'), 'WEBP', quality=86, method=6)
+    # Titles with real (official) icons, so the shelf can list them first.
+    real = sorted(s for s in rows if official_source(s))
+    with open(os.path.join(ROOT, 'src', 'data', 'official-icons.json'), 'w') as f:
+        json.dump(real, f, indent=1)
+        f.write('\n')
     print(f'{len(slugs)} icons -> public/icons/')
 
 
