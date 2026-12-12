@@ -34,11 +34,7 @@ const dev = import.meta.env.DEV;
     frame.style.width = '100%';
     frame.style.height = '260px';
     frame.setAttribute('scrolling', 'no');
-    frame.srcdoc = '<!doctype html><html><head><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>'
-      + '<div id="' + ads.native.container + '"></div>'
-      + '<script async data-cfasync="false" src="' + ads.native.src + '"><\/script>'
-      + '<script>new ResizeObserver(function () { parent.postMessage({ slAdHeight: document.documentElement.scrollHeight }, "*"); }).observe(document.body);<\/script>'
-      + '</body></html>';
+    frame.src = '/ad-frame.html?kind=native&key=' + ads.native.container.replace('container-', '');
     window.addEventListener('message', (e) => {
       if (e.source !== frame.contentWindow || !e.data || typeof e.data.slAdHeight !== 'number') return;
       frame.style.height = Math.max(0, Math.min(600, Math.round(e.data.slAdHeight))) + 'px';

@@ -10,7 +10,7 @@ export const site = {
 
 // Adsterra units, all for studyledge.com (native 2026-12-10, banners 2026-12-11).
 // The Social Bar was removed 2026-12-12: it showed a full-screen scam/adult ad.
-// Every unit runs inside a sandboxed frame (AdBanner.astro, NativeAd.astro) so an ad can
+// Every unit runs inside a sandboxed frame (public/ad-frame.html, used by AdBanner.astro and NativeAd.astro) so an ad can
 // never cover, redirect or pop up over the page; only a click opens a new tab.
 // Ads only load on these hostnames, so local dev and preview URLs never show ads
 // (prevents accidental invalid traffic on your Adsterra account).

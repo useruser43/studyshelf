@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Advertisement</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>
+</head>
+<body>
+<script>
+// One Adsterra unit, shown inside a sandboxed frame by AdBanner.astro and
+// NativeAd.astro. The sandbox (no allow-same-origin, no top navigation) means
+// the ad can't redirect the page, open pop-ups without a click, or draw outside
+// its box. Sandboxed pages can't use storage or cookies, which ad scripts
+// expect, so this page gives them in-memory stand-ins first.
+(function () {
+  function memoryStorage() {
+    var data = {};
+    return {
+      getItem: function (k) { return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+      setItem: function (k, v) { data[k] = String(v); },
+      removeItem: function (k) { delete data[k]; },
+      clear: function () { data = {}; },
+      key: function (i) { return Object.keys(data)[i] || null; },
+      get length() { return Object.keys(data).length; }
+    };
+  }
+  ['localStorage', 'sessionStorage'].forEach(function (name) {
+    var ok = false;
+    try { ok = !!window[name]; } catch (e) {}
+    if (!ok) { try { Object.defineProperty(window, name, { value: memoryStorage(), configurable: true }); } catch (e) {} }
+  });
+  try { void document.cookie; } catch (e) {
+    var jar = '';
+    try { Object.defineProperty(document, 'cookie', { get: function () { return jar; }, set: function (v) { jar = String(v).split(';')[0] + (jar ? '; ' + jar : ''); }, configurable: true }); } catch (e2) {}
+  }
+
+  var q = new URLSearchParams(location.search);
+  var kind = q.get('kind');
+  var key = q.get('key') || '';
+  if (!/^[a-f0-9]{32}$/.test(key)) return;
+
+  function load(src) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.async = true;
+    s.setAttribute('data-cfasync', 'false');
+    document.body.appendChild(s);
+  }
+
+  if (kind === 'banner') {
+    var w = parseInt(q.get('w'), 10), h = parseInt(q.get('h'), 10);
+    if (!(w > 0 && w <= 970 && h > 0 && h <= 600)) return;
+    window.atOptions = { key: key, format: 'iframe', height: h, width: w, params: {} };
+    load('https://bauval.org/22/' + key);
+  } else if (kind === 'native') {
+    var box = document.createElement('div');
+    box.id = 'container-' + key;
+    document.body.appendChild(box);
+    load('https://bauval.org/21/' + key);
+    var send = function () { parent.postMessage({ slAdHeight: document.documentElement.scrollHeight }, '*'); };
+    new ResizeObserver(send).observe(document.body);
+  }
+})();
+</script>
+</body>
+</html>
