@@ -89,7 +89,7 @@ export const htmlTitles: Game[] = rows.map(([slug, name, category, description])
   name,
   description,
   category,
-  embed: inStorage.has(slug) ? `${filesHost}/apps/${slug}/` : `/apps/${slug}/`,
+  embed: inStorage.has(slug) ? `${filesHost}/apps/${slug}/index.html` : `/apps/${slug}/`,
   image: imageFor(slug),
   color: colorFor(slug),
   emoji: emojiFor[category],
