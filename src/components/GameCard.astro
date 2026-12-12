@@ -1,6 +1,6 @@
 ---
-// One card on the Break Room shelf: a picture of the title in action, its name
-// and category underneath. Cards without a picture show an emoji instead.
+// One card on the Break Room shelf: a square app-style icon (public/icons/,
+// made by scripts/make-icons.py). The name shows on hover.
 import { games, type Game } from '../data/games';
 import { url } from '../lib/url';
 import { room } from '../data/room';
@@ -16,23 +16,17 @@ const isNew =
   Date.now() - new Date(game.added).getTime() < 14 * 24 * 60 * 60 * 1000;
 ---
 <a
-  class:list={['tile', { 'tile--noimg': !game.image }]}
+  class="tile"
   href={url(`/${room}/${game.slug}/`)}
-  style={`--tile-color:${game.color ?? '#17263a'}`}
-  title={game.description}
+  title={game.name}
   data-slug={game.slug}
   data-name={game.name.toLowerCase()}
   data-category={game.category}
   data-description={game.description.toLowerCase()}
 >
   <span class="tile__pic">
-    {game.image ? (
-      <img class="tile__img" src={url(game.image)} alt="" width="480" height="300" loading="lazy" decoding="async" />
-    ) : (
-      <span class="tile__emoji" aria-hidden="true">{game.emoji ?? '📚'}</span>
-    )}
+    <img class="tile__img" src={url(`/icons/${game.slug}.webp`)} alt="" width="256" height="256" loading="lazy" decoding="async" />
     {isNew && <span class="tile__badge">New</span>}
   </span>
   <span class="tile__name">{game.name}</span>
-  <span class="tile__meta">{game.category}</span>
 </a>

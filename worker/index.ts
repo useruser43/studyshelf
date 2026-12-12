@@ -68,7 +68,7 @@ async function top(db: D1Database) {
     .all<{ slug: string; n: number }>();
   const totals = await db.prepare('SELECT slug, n FROM open_totals').all<{ slug: string; n: number }>();
   const now = await db
-    .prepare('SELECT slug, COUNT(DISTINCT visitor) AS n FROM opens WHERE hour > ? GROUP BY slug ORDER BY n DESC, slug LIMIT 5')
+    .prepare('SELECT slug, COUNT(DISTINCT visitor) AS n FROM opens WHERE hour > ? GROUP BY slug ORDER BY n DESC, slug LIMIT 24')
     .bind(hourNumber() - TRENDING_HOURS)
     .all<{ slug: string; n: number }>();
   return {

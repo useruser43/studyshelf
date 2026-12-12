@@ -240,6 +240,18 @@ const topFallback = sorted.slice(0, TOP_N);
       const top = [...new Set([...(data.week || []).map(([s]) => s).filter((s) => grid.has(s)), ...fallbackTop])].slice(0, topN);
       fill(document.querySelector('[data-toprow]'), top);
       if (SL) stars(document.querySelector('[data-toprow]'));
+
+      // "Trending now" pill: same rule as the card (3+ people in the last 4 hours).
+      const hot = new Set((data.now || []).filter(([, n]) => n >= 3).map(([s]) => s));
+      document.querySelectorAll('.tile').forEach((card) => {
+        const pill = card.querySelector('.tile__trend');
+        if (hot.has(card.dataset.slug) && !pill) {
+          const p = document.createElement('span');
+          p.className = 'tile__trend';
+          p.textContent = '🔥 Trending now';
+          card.querySelector('.tile__pic').appendChild(p);
+        } else if (!hot.has(card.dataset.slug) && pill) pill.remove();
+      });
     }
     live();
     setInterval(() => { if (!document.hidden) live(); }, 60000);

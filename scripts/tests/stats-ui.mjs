@@ -87,6 +87,7 @@ if (mode === 'api') {
   await shelf();
   const live = await text('[data-trend]');
   ok('trend-live', /Trending now/.test(live) && /3 opened in the last 4 hours/.test(live) && (await page.evaluate(() => document.querySelector('[data-trend]').classList.contains('is-live'))) && (await page.evaluate(() => document.querySelector('[data-trend]').dataset.slug)) === hot, live);
+  ok('trend-pill', await page.evaluate((s) => !!document.querySelector(`[data-grid] .tile[data-slug="${s}"] .tile__trend`) && document.querySelectorAll('[data-grid] .tile__trend').length === 1, hot));
   const top = await rowSlugs('[data-toprow]');
   ok('top-row-api', top.length === 12 && top.includes(SLUG) && new Set(top).size === 12, JSON.stringify(top));
 } else {

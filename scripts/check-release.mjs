@@ -56,6 +56,7 @@ if (fs.existsSync(dist)) {
   }
   for (const dir of fs.readdirSync(path.join(dist, room), { withFileTypes: true }).filter((d) => d.isDirectory())) {
     if (BANNED.test(dir.name.replace(/-/g, ' '))) problems.push(`wording: slug ${dir.name}`);
+    if (!fs.existsSync(path.join(root, 'public', 'icons', dir.name + '.webp'))) problems.push(`no icon: public/icons/${dir.name}.webp (run scripts/make-icons.py)`);
   }
 } else {
   problems.push('no dist/ folder');
@@ -77,4 +78,4 @@ if (problems.length) {
   for (const p of problems.slice(0, 50)) console.log(' - ' + p);
   process.exit(1);
 }
-console.log('check-release: all checks passed (build, leak, wording, file sizes)');
+console.log('check-release: all checks passed (build, leak, wording, icons, file sizes)');
