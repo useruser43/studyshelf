@@ -12,12 +12,14 @@ export function getStaticPaths() {
   return games.map((game) => ({ params: { room, slug: game.slug }, props: { game } }));
 }
 
+import { filesHost } from '../../data/storage';
 const { game } = Astro.props as { game: Game };
 const embedUrl = url(game.embed);
-const isExternal = /^https?:\/\//.test(game.embed);
+const inBucket = game.embed.startsWith(`${filesHost}/`);
+const isExternal = /^https?:\/\//.test(game.embed) && !inBucket;
 // HTML5 titles are other people's code: the sandbox stops them from
 // redirecting this page or opening pop-unders, while still letting them run.
-const sandbox = game.embed.startsWith('/apps/')
+const sandbox = game.embed.startsWith('/apps/') || game.embed.startsWith(`${filesHost}/apps/`)
   ? 'allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals allow-downloads allow-orientation-lock'
   : undefined;
 ---

@@ -47,7 +47,9 @@
   s.onload = function () {
     var el = window.RufflePlayer.newest().createPlayer();
     host.appendChild(el);
-    el.load({ url: 'files/' + swf });
+    // Big files live in R2 storage instead of flash/files/ (src/data/storage.ts).
+    var fromStorage = new URLSearchParams(location.search).get('from') === 'files';
+    el.load({ url: fromStorage ? 'https://files.studyledge.com/flash/' + swf : 'files/' + swf });
   };
   s.onerror = function () { fail('The viewer could not load. Try Reload.'); };
   document.head.appendChild(s);

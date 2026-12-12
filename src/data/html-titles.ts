@@ -10,6 +10,7 @@
 
 import type { Category, Game } from './games';
 import { colorFor, emojiFor, imageFor } from './flash-games';
+import { filesHost, inStorage } from './storage';
 
 type Row = [slug: string, name: string, category: Category, description: string];
 
@@ -88,7 +89,7 @@ export const htmlTitles: Game[] = rows.map(([slug, name, category, description])
   name,
   description,
   category,
-  embed: `/apps/${slug}/`,
+  embed: inStorage.has(slug) ? `${filesHost}/apps/${slug}/` : `/apps/${slug}/`,
   image: imageFor(slug),
   color: colorFor(slug),
   emoji: emojiFor[category],

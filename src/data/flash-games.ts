@@ -7,6 +7,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Category, Game } from './games';
+import { inStorage } from './storage';
 
 type Row = [slug: string, name: string, category: Category, description: string];
 
@@ -146,7 +147,7 @@ export const flashGames: Game[] = rows.map(([slug, name, category, description])
   name,
   description,
   category,
-  embed: `/flash/index.html?swf=${slug}.swf`,
+  embed: `/flash/index.html?swf=${slug}.swf${inStorage.has(slug) ? '&from=files' : ''}`,
   image: imageFor(slug),
   color: colorFor(slug),
   emoji: emojiFor[category],
