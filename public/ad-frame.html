@@ -40,13 +40,39 @@
   var key = q.get('key') || '';
   if (!/^[a-f0-9]{32}$/.test(key)) return;
 
+  // Write the ad script in while the page is still loading, exactly like
+  // Adsterra's own copy-paste code, because some of their scripts only work
+  // that way. Fall back to adding it later if the page has already loaded.
   function load(src) {
+    if (document.readyState === 'loading') {
+      document.write('<script data-cfasync="false" src="' + src + '"><\/script>');
+      return;
+    }
     var s = document.createElement('script');
     s.src = src;
     s.async = true;
     s.setAttribute('data-cfasync', 'false');
     document.body.appendChild(s);
   }
+
+  // Tell the page once the ad has drawn something real (and how tall it is),
+  // so the page never shows an empty ad box.
+  var told = false;
+  function check() {
+    var els = document.body.querySelectorAll('*'), seen = false;
+    for (var i = 0; i < els.length && !seen; i++) {
+      var el = els[i];
+      if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.tagName === 'NOSCRIPT') continue;
+      var r = el.getBoundingClientRect();
+      if (r.width > 20 && r.height > 20) seen = true;
+    }
+    if (!seen) return;
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (!told || kind === 'native') parent.postMessage({ slAdShown: true, slAdHeight: h }, '*');
+    told = true;
+  }
+  new MutationObserver(check).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+  setInterval(check, 1500);
 
   if (kind === 'banner') {
     var w = parseInt(q.get('w'), 10), h = parseInt(q.get('h'), 10);
@@ -58,26 +84,11 @@
     box.id = 'container-' + key;
     document.body.appendChild(box);
     load('https://bauval.org/21/' + key);
-    var send = function () { parent.postMessage({ slAdHeight: document.documentElement.scrollHeight }, '*'); };
-    new ResizeObserver(send).observe(document.body);
+    new ResizeObserver(function () { if (told) check(); }).observe(document.body);
   } else if (kind === 'social') {
     // The Social Bar draws its pop-ins inside this frame, so they can't leave
-    // the small corner box SocialBar.astro gives it. Tell the page once
-    // something visible appears, so an empty box is never shown.
+    // the small corner box SocialBar.astro gives it.
     load('https://bauval.org/14/' + key);
-    var told = false;
-    var check = function () {
-      if (told) return;
-      var els = document.body.querySelectorAll('*');
-      for (var i = 0; i < els.length; i++) {
-        var el = els[i];
-        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
-        var r = el.getBoundingClientRect();
-        if (r.width > 20 && r.height > 20) { told = true; parent.postMessage({ slAdShown: true }, '*'); return; }
-      }
-    };
-    new MutationObserver(check).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
-    setInterval(check, 2000);
   }
 })();
 </script>

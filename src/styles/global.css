@@ -488,3 +488,8 @@ button { cursor: pointer; }
 .social-box__close { position: absolute; top: -10px; right: -10px; z-index: 1; width: 26px; height: 26px; padding: 0; color: #fff; font: 600 17px/24px system-ui, sans-serif; background: #1b2638; border: 1px solid #3a4b63; border-radius: 50%; cursor: pointer; }
 .social-box__close:hover { background: #2a3a52; }
 @media (max-width: 600px) { .social-box { left: 8px; right: 8px; bottom: 8px; width: auto; height: 110px; } }
+
+/* An ad box stays folded shut until its ad draws something (ad-frame.html says so),
+   so a slow, small or unfilled ad never leaves a big empty box. */
+.ad-slot--waiting { max-height: 0; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; overflow: hidden; border-color: transparent !important; opacity: 0; }
+.ad-slot--waiting .ad-label { display: none; }

@@ -26,6 +26,8 @@ const dev = import.meta.env.DEV;
     document.querySelectorAll('[data-ad-banner]:not([data-ad-loaded])').forEach((slot) => {
       slot.dataset.adLoaded = '1';
       slot.hidden = false;
+      // Folded shut (but still loading) until the ad draws something.
+      slot.classList.add('ad-slot--waiting');
       const unit = window.matchMedia('(max-width: 959px)').matches ? ads.banner320 : ads.banner728;
       const host = slot.querySelector('.ad-slot__unit');
       host.style.width = unit.width + 'px';
@@ -40,6 +42,9 @@ const dev = import.meta.env.DEV;
       frame.setAttribute('scrolling', 'no');
       frame.src = '/ad-frame.html?kind=banner&key=' + unit.key + '&w=' + unit.width + '&h=' + unit.height;
       host.appendChild(frame);
+      window.addEventListener('message', (e) => {
+        if (e.source === frame.contentWindow && e.data && e.data.slAdShown) slot.classList.remove('ad-slot--waiting');
+      });
     });
   })();
 </script>
