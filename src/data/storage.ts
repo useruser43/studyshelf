@@ -5,4 +5,15 @@
 
 export const filesHost = 'https://files.studyledge.com';
 
-export const inStorage = new Set<string>([]);
+export const inStorage = new Set<string>([
+  // Batch B, 2026-12-12
+  'drift-hunters',
+  'madalin-stunt-cars',
+  'hill-climb-racing-2',
+  'temple-run-2',
+  'burrito-bison',
+  'superhot',
+  'five-nights-at-freddys',
+  'kingdom-rush',
+  'the-fancy-pants-adventure-3',
+]);

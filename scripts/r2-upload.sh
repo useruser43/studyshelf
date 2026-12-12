@@ -46,11 +46,18 @@ type_for() {
   esac
 }
 
-n=0
-while IFS= read -r -d '' f; do
-  key="${f#"$ROOT"/}"
-  npx wrangler r2 object put "$BUCKET/$key" --file "$f" --content-type "$(type_for "$f")" \
-    --cache-control 'public, max-age=86400' --remote >/dev/null
-  n=$((n + 1)); printf '\r%d files' "$n"
-done < <(find "$ROOT/$target" -type f -print0)
-echo " uploaded to $BUCKET/$target"
+export BUCKET ROOT
+put_one() {
+  f="$1"; key="${f#"$ROOT"/}"
+  for try in 1 2 3; do
+    npx wrangler r2 object put "$BUCKET/$key" --file "$f" --content-type "$(type_for "$f")" \
+      --cache-control 'public, max-age=86400' --remote >/dev/null 2>&1 && { echo ok; return 0; }
+    sleep 3
+  done
+  echo "FAILED $key" >&2; return 1
+}
+export -f put_one type_for
+total=$(find "$ROOT/$target" -type f | wc -l)
+done=$(find "$ROOT/$target" -type f -print0 | xargs -0 -n1 -P "${JOBS:-8}" bash -c 'put_one "$0"' | wc -l)
+echo "$done of $total files uploaded to $BUCKET/$target"
+[ "$done" -eq "$total" ]

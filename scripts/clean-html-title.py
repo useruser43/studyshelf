@@ -2,6 +2,10 @@
 
 Usage:
   python3 scripts/clean-html-title.py public/apps/<slug> "<Name>"
+  python3 scripts/clean-html-title.py ~/Documents/studyledge-files/apps/<slug> "<Name>" --storage
+
+--storage is for titles served from R2 (files.studyledge.com), where public/_headers
+doesn't apply: it puts the same tracker-blocking CSP into index.html as a <meta> tag.
 
 In every .html file in the folder it removes <script> tags that load or set up
 Google Analytics/Tag Manager, AdSense, OneSignal push, arc.io, AdinPlay, Baidu
@@ -50,11 +54,36 @@ def clean(folder: pathlib.Path, name: str) -> int:
     return removed
 
 
+def storage_csp() -> str:
+    """The /apps/* CSP from public/_headers, minus what a <meta> tag can't carry."""
+    headers = (pathlib.Path(__file__).resolve().parent.parent / 'public' / '_headers').read_text()
+    block = headers.split('/apps/*', 1)[1]
+    csp = re.search(r'Content-Security-Policy:\s*(.+)', block).group(1).strip()
+    return '; '.join(p for p in csp.split('; ') if not p.startswith(('frame-ancestors', 'report-')))
+
+
+def add_meta_csp(folder: pathlib.Path) -> None:
+    f = folder / 'index.html'
+    t = f.read_text(errors='surrogateescape')
+    if 'data-storage-csp' in t:
+        return
+    tag = f'<meta http-equiv="Content-Security-Policy" data-storage-csp content="{html.escape(storage_csp())}">'
+    t, n = re.subn(r'(<head[^>]*>)', lambda m: m.group(1) + tag, t, count=1, flags=re.I)
+    if not n:
+        t = tag + t
+    f.write_text(t, errors='surrogateescape')
+    print('added the tracker-blocking CSP as a <meta> tag')
+
+
 if __name__ == '__main__':
     folder, name = pathlib.Path(sys.argv[1]), sys.argv[2]
+    storage = '--storage' in sys.argv[3:]
     if not (folder / 'index.html').exists():
         sys.exit(f'{folder} has no index.html')
     print(f'removed {clean(folder, name)} tracker/ad tags')
+    if storage:
+        add_meta_csp(folder)
+        sys.exit(0)
     big = [p for p in folder.rglob('*') if p.is_file() and p.stat().st_size > 25 * 1024 * 1024]
     if big:
         sys.exit('over 25 MiB (Cloudflare will refuse these): ' + ', '.join(map(str, big)))
