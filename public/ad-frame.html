@@ -8,8 +8,8 @@
 </head>
 <body>
 <script>
-// One Adsterra unit, shown inside a sandboxed frame by AdBanner.astro and
-// NativeAd.astro. The sandbox (no allow-same-origin, no top navigation) means
+// One Adsterra unit, shown inside a sandboxed frame by AdBanner.astro,
+// NativeAd.astro and SocialBar.astro. The sandbox (no allow-same-origin, no top navigation) means
 // the ad can't redirect the page, open pop-ups without a click, or draw outside
 // its box. Sandboxed pages can't use storage or cookies, which ad scripts
 // expect, so this page gives them in-memory stand-ins first.
@@ -60,6 +60,24 @@
     load('https://bauval.org/21/' + key);
     var send = function () { parent.postMessage({ slAdHeight: document.documentElement.scrollHeight }, '*'); };
     new ResizeObserver(send).observe(document.body);
+  } else if (kind === 'social') {
+    // The Social Bar draws its pop-ins inside this frame, so they can't leave
+    // the small corner box SocialBar.astro gives it. Tell the page once
+    // something visible appears, so an empty box is never shown.
+    load('https://bauval.org/14/' + key);
+    var told = false;
+    var check = function () {
+      if (told) return;
+      var els = document.body.querySelectorAll('*');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        var r = el.getBoundingClientRect();
+        if (r.width > 20 && r.height > 20) { told = true; parent.postMessage({ slAdShown: true }, '*'); return; }
+      }
+    };
+    new MutationObserver(check).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+    setInterval(check, 2000);
   }
 })();
 </script>
